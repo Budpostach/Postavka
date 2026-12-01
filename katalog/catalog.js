@@ -9,6 +9,7 @@ const GOOGLE_FORM_CATALOG = Object.assign({
 }, window.POSTAVKA_GOOGLE_FORM || {});
 
 const CATEGORY_LABELS = {
+  fiber: 'Оптоволокно',
   generators: 'Генератори та живлення',
   'power-tools': 'Електроінструмент',
   welding: 'Зварювання',
@@ -347,6 +348,144 @@ const PRODUCTS = [
       ['Комплектація', 'Кейс, штатив-мікроліфт, магнітний тримач, пульт'],
       ['Умови поставки', 'Швидка авіадоставка або збірна партія']
     ]
+  },
+  {
+    id: 'fh-g654e',
+    sku: 'FH-G654E',
+    category: 'fiber',
+    brand: 'FiberHome',
+    name: 'Оптоволокно FiberHome G.654.E (наднизьке згасання)',
+    shortSpec: '≤ 0.17 дБ/км @ 1550 нм · ефективна площа ~125 мкм² · 400G/800G',
+    description: 'Магістральне одномодове волокно FiberHome G.654.E з наднизьким загасанням та збільшеною ефективною площею (~125 мкм²). Мінімізує нелінійні ефекти, підвищує OSNR і подовжує безретрансляційну дальність передачі для ліній 400G/800G та ЦОД.',
+    price: 26500,
+    wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
+    availability: 'on-order',
+    stockLabel: 'Під замовлення з Китаю · 20–35 днів',
+    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    focus: { x: '49%', y: '58%', scale: '1.95' },
+    popularRank: 7,
+    specs: [
+      ['Стандарт', 'ITU-T G.654.E'],
+      ['Згасання при 1550 нм', '≤ 0.17 дБ/км'],
+      ['Ефективна площа (Aeff)', '~125 мкм²'],
+      ['Застосування', 'Магістралі 400G/800G, міжрегіональні мережі, ЦОД'],
+      ['Мін. партія для імпорту', 'від 1 котушки (авіа / море)']
+    ]
+  },
+  {
+    id: 'fh-om5',
+    sku: 'FH-OM5-MMF',
+    category: 'fiber',
+    brand: 'FiberHome',
+    name: 'Оптоволокно FiberHome OM5 (A1-OM5 MMF широкосмугове)',
+    shortSpec: '850–950 нм · SWDM мультиплексування · ЦОД та ШІ-кластери 400G/800G',
+    description: 'Широкосмугове багатомодове волокно FiberHome OM5, оптимізоване для технології короткохвильового спектрального мультиплексування (SWDM) у діапазоні 850–950 нм. Дозволяє передавати кілька каналів одним волокном і знижувати вартість СКС.',
+    price: 22400,
+    wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
+    availability: 'on-order',
+    stockLabel: 'Під замовлення з Китаю · 20–35 днів',
+    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    focus: { x: '81%', y: '50%', scale: '1.95' },
+    popularRank: 8,
+    specs: [
+      ['Стандарт', 'A1-OM5 MMF (Wideband Multimode)'],
+      ['Робочий діапазон EMB', '850 – 950 нм (SWDM)'],
+      ['Швидкість передачі', '100G / 400G / 800G'],
+      ['Застосування', 'Гіпермасштабні дата-центри, AI-кластери, СКС'],
+      ['Мін. партія для імпорту', 'від 1 котушки (авіа / море)']
+    ]
+  },
+  {
+    id: 'fh-om4pro',
+    sku: 'FH-OM4PRO',
+    category: 'fiber',
+    brand: 'FiberHome',
+    name: 'Оптоволокно FiberHome OM4 PRO (A1-OM4 PRO MMF)',
+    shortSpec: 'Багатомодове OM4 PRO · 850 нм · висока смуга пропускання 100G/400G',
+    description: 'Високопродуктивне багатомодове оптичне волокно FiberHome серії OM4 PRO для коротких і середніх високошвидкісних магістралей у дата-центрах та корпоративних мережах.',
+    price: 18600,
+    wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
+    availability: 'on-order',
+    stockLabel: 'Під замовлення з Китаю · 20–35 днів',
+    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    focus: { x: '13%', y: '66%', scale: '1.95' },
+    popularRank: 9,
+    specs: [
+      ['Стандарт', 'A1-OM4 PRO MMF'],
+      ['Робоча довжина хвилі', '850 / 1300 нм'],
+      ['Пропускна здатність', '10G / 40G / 100G / 400G'],
+      ['Застосування', 'Дата-центри, кроси, магістралі будівель'],
+      ['Мін. партія для імпорту', 'від 1 котушки (авіа / море)']
+    ]
+  },
+  {
+    id: 'fh-g657a2',
+    sku: 'FH-G657A2',
+    category: 'fiber',
+    brand: 'FiberHome',
+    name: 'Оптоволокно FiberHome G.657.A2 (стійке до вигинів)',
+    shortSpec: 'Одномодове G.657.A2 · радіус вигину від 7.5 мм · FTTH / FTTB',
+    description: 'Одномодове оптичне волокно FiberHome G.657.A2 зі зниженою чутливістю до макровигинів. Оптимальне рішення для абонентських підключень FTTH, FTTB та щільного монтажу всередині приміщень.',
+    price: 10800,
+    wholesaleNote: 'Котушка 25.2 км · опт від 10 котушок',
+    availability: 'on-order',
+    stockLabel: 'Під замовлення з Китаю · 18–30 днів',
+    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    focus: { x: '45%', y: '20%', scale: '2.05' },
+    popularRank: 10,
+    specs: [
+      ['Стандарт', 'ITU-T G.657.A2 (сумісне з G.652.D)'],
+      ['Мін. радіус вигину', '7.5 мм'],
+      ['Робочий діапазон', '1260 – 1625 нм'],
+      ['Застосування', 'FTTH, FTTB, патч-корди, щільні муфти'],
+      ['Мін. партія для імпорту', 'від 2 котушок (авіа / море)']
+    ]
+  },
+  {
+    id: 'fh-g657a1-165',
+    sku: 'FH-G657A1-165',
+    category: 'fiber',
+    brand: 'FiberHome',
+    name: 'Оптоволокно FiberHome 165µm G.657.A1 (зменшений діаметр)',
+    shortSpec: 'Покриття 165 мкм · G.657.A1 · висока щільність · FTTH та мікрокабель',
+    description: 'Ультратонке одномодове волокно FiberHome G.657.A1 зі зменшеним діаметром захисного покриття 165 мкм. Дозволяє зменшити діаметр кабелю, збільшити місткість лотків і спростити прокладання «невидимих» ліній у приміщеннях.',
+    price: 11400,
+    wholesaleNote: 'Котушка 25.2 км · опт від 10 котушок',
+    availability: 'on-order',
+    stockLabel: 'Під замовлення з Китаю · 18–30 днів',
+    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    focus: { x: '62%', y: '18%', scale: '2.05' },
+    popularRank: 11,
+    specs: [
+      ['Стандарт', 'ITU-T G.657.A1 (покриття 165 мкм)'],
+      ['Діаметр покриття', '165 мкм (компакт-серія)'],
+      ['Переваги', 'Підвищена щільність кабелю, стійкість до вигину'],
+      ['Застосування', 'FTTH, внутрішній «невидимий» кабель, мікротрубки'],
+      ['Мін. партія для імпорту', 'від 2 котушок (авіа / море)']
+    ]
+  },
+  {
+    id: 'fh-mcf',
+    sku: 'FH-MCF',
+    category: 'fiber',
+    brand: 'FiberHome',
+    name: 'Оптоволокно FiberHome Multi-Core Fiber (багатожильне)',
+    shortSpec: 'Multi-Core · кілька сердечників в одному волокні · магістралі й ЦОД',
+    description: 'Інноваційне багатожильне оптичне волокно FiberHome (Multi-Core Fiber), що об’єднує кілька незалежних оптичних сердечників в одній оболонці. Кратно збільшує ємність каналу та знижує витрати на кабельну каналізацію.',
+    price: 34900,
+    wholesaleNote: 'Котушка · оптова ціна за обсягом',
+    availability: 'on-order',
+    stockLabel: 'Під замовлення з Китаю · 25–40 днів',
+    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    focus: { x: '19%', y: '22%', scale: '2.05' },
+    popularRank: 12,
+    specs: [
+      ['Тип волокна', 'Multi-Core Fiber (багатосердечникове)'],
+      ['Конструкція', 'Кілька незалежних сердечників у єдиній оболонці'],
+      ['Ключовий ефект', 'Кратне зростання пропускної здатності в одному каналі'],
+      ['Застосування', 'Дальні магістралі, підводні кабелі, високощільні ЦОД'],
+      ['Мін. партія для імпорту', 'Індивідуальне узгодження з фабрикою']
+    ]
   }
 ];
 
@@ -375,8 +514,12 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function renderProductMedia(product) {
+function renderProductMedia(product, focused = true) {
   if (product.image) {
+    if (focused && product.focus) {
+      const style = `--fx:${product.focus.x};--fy:${product.focus.y};--fs:${product.focus.scale}`;
+      return `<img class="is-focused" style="${style}" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
+    }
     return `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
   }
   return `<div class="product-svg-stage">${SVG_SCHEMATICS[product.svgKey] || ''}</div>`;

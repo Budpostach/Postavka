@@ -882,7 +882,13 @@ td.mono,th.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;w
   object-fit:cover;
   transition:transform .24s var(--ease);
 }
+.product-media img.is-focused{
+  object-position:var(--fx,50%) var(--fy,50%);
+  transform-origin:var(--fx,50%) var(--fy,50%);
+  transform:scale(var(--fs,1.8));
+}
 .product-card:hover .product-media img{transform:scale(1.02)}
+.product-card:hover .product-media img.is-focused{transform:scale(calc(var(--fs,1.8) + 0.06))}
 .product-svg-stage{
   width:100%;
   height:100%;
