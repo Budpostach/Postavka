@@ -9,350 +9,18 @@ const GOOGLE_FORM_CATALOG = Object.assign({
 }, window.POSTAVKA_GOOGLE_FORM || {});
 
 const CATEGORY_LABELS = {
-  fiber: 'Оптоволокно',
-  generators: 'Генератори та живлення',
-  'power-tools': 'Електроінструмент',
-  welding: 'Зварювання',
-  compressors: 'Компресори',
-  garden: 'Садова техніка',
-  'hand-tools': 'Ручний інструмент'
+  'single-mode': 'Одномодове (SMF)',
+  multimode: 'Багатомодове (MMF)',
+  specialty: 'Багатожильне (MCF)'
 };
 
-const SVG_SCHEMATICS = {
-  inverterGen: `
-    <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="44" y="42" width="172" height="106" rx="18" fill="#18303b" stroke="#0b1f29" stroke-width="3"/>
-      <path d="M96 42V28a8 8 0 0 1 8-8h52a8 8 0 0 1 8 8v14" stroke="#0b1f29" stroke-width="8" stroke-linecap="round"/>
-      <rect x="64" y="64" width="76" height="62" rx="8" fill="#234250"/>
-      <path d="M74 78h56M74 90h56M74 102h56M74 114h56" stroke="#85a4ad" stroke-width="4" stroke-linecap="round"/>
-      <rect x="154" y="64" width="44" height="62" rx="8" fill="#d7f66a"/>
-      <circle cx="176" cy="84" r="10" fill="#0b1f29"/>
-      <rect x="163" y="103" width="26" height="12" rx="3" fill="#0b1f29"/>
-      <circle cx="68" cy="152" r="8" fill="#0f2b36"/>
-      <circle cx="192" cy="152" r="8" fill="#0f2b36"/>
-    </svg>`,
-  grinder: `
-    <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="80" cy="96" r="48" fill="#9fb2b8" stroke="#0f2b36" stroke-width="4"/>
-      <circle cx="80" cy="96" r="16" fill="#0f2b36"/>
-      <path d="M52 54a48 48 0 0 1 62 6" stroke="#1b3744" stroke-width="10" stroke-linecap="round"/>
-      <rect x="82" y="76" width="112" height="38" rx="12" fill="#18303b" stroke="#0b1f29" stroke-width="3"/>
-      <rect x="116" y="84" width="48" height="22" rx="5" fill="#d7f66a"/>
-      <path d="M194 95h32" stroke="#0b1f29" stroke-width="8" stroke-linecap="round"/>
-      <path d="M104 76V50" stroke="#0f2b36" stroke-width="10" stroke-linecap="round"/>
-    </svg>`,
-  migWelder: `
-    <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="46" y="48" width="156" height="104" rx="12" fill="#1b3440" stroke="#0b1f29" stroke-width="3"/>
-      <path d="M88 48V34h72v14" stroke="#0b1f29" stroke-width="6" stroke-linecap="round"/>
-      <rect x="64" y="68" width="54" height="32" rx="5" fill="#0b1f29"/>
-      <text x="91" y="90" text-anchor="middle" fill="#d7f66a" font-family="monospace" font-weight="700" font-size="16">280A</text>
-      <circle cx="152" cy="84" r="13" fill="#d7f66a" stroke="#0b1f29" stroke-width="3"/>
-      <circle cx="182" cy="84" r="10" fill="#89a4ac" stroke="#0b1f29" stroke-width="2"/>
-      <circle cx="76" cy="128" r="10" fill="#d7f66a" stroke="#0b1f29" stroke-width="3"/>
-      <circle cx="114" cy="128" r="10" fill="#89a4ac" stroke="#0b1f29" stroke-width="3"/>
-      <path d="M174 128c26 0 40 10 40 24" stroke="#0f2b36" stroke-width="6" stroke-linecap="round"/>
-    </svg>`,
-  compressor50: `
-    <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="38" y="96" width="178" height="46" rx="23" fill="#18303b" stroke="#0b1f29" stroke-width="3"/>
-      <rect x="92" y="50" width="76" height="46" rx="8" fill="#2c4b59" stroke="#0b1f29" stroke-width="3"/>
-      <rect x="108" y="34" width="24" height="18" rx="3" fill="#d7f66a" stroke="#0b1f29" stroke-width="2"/>
-      <rect x="138" y="34" width="24" height="18" rx="3" fill="#d7f66a" stroke="#0b1f29" stroke-width="2"/>
-      <circle cx="74" cy="78" r="12" fill="#fff" stroke="#0b1f29" stroke-width="3"/>
-      <path d="M74 78l6-6" stroke="#0b1f29" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="192" cy="146" r="16" fill="#0b1f29"/>
-      <circle cx="192" cy="146" r="6" fill="#d7f66a"/>
-      <rect x="56" y="142" width="14" height="14" rx="3" fill="#0b1f29"/>
-    </svg>`,
-  brushcutter: `
-    <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M44 134 198 44" stroke="#2c4b59" stroke-width="8" stroke-linecap="round"/>
-      <rect x="176" y="30" width="44" height="32" rx="8" fill="#18303b" stroke="#0b1f29" stroke-width="3"/>
-      <rect x="184" y="38" width="24" height="14" rx="4" fill="#d7f66a"/>
-      <path d="M110 95c-14-24 12-36 22-14M124 88c20-12 30 6 16 18" stroke="#0b1f29" stroke-width="5" stroke-linecap="round"/>
-      <ellipse cx="52" cy="134" rx="28" ry="10" fill="#d7f66a" stroke="#0b1f29" stroke-width="3"/>
-      <circle cx="52" cy="134" r="6" fill="#0b1f29"/>
-    </svg>`,
-  laserLevel: `
-    <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="86" y="44" width="88" height="94" rx="14" fill="#18303b" stroke="#0b1f29" stroke-width="3"/>
-      <rect x="112" y="28" width="36" height="22" rx="5" fill="#d7f66a" stroke="#0b1f29" stroke-width="2.5"/>
-      <rect x="68" y="76" width="22" height="32" rx="5" fill="#d7f66a" stroke="#0b1f29" stroke-width="2.5"/>
-      <circle cx="130" cy="92" r="14" fill="#0b1f29" stroke="#d7f66a" stroke-width="3"/>
-      <path d="M26 92h36M180 92h54M130 16v10M130 144v20" stroke="#2b7a78" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
-    </svg>`
-};
+const FIBER_IMAGE = '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg';
 
 const PRODUCTS = [
   {
-    id: 'fg-3500',
-    sku: 'BP-FG3500',
-    category: 'generators',
-    brand: 'Forte',
-    name: 'Генератор бензиновий 3.5 кВт (мідна обмотка)',
-    shortSpec: '3.0 / 3.5 кВт · 4-тактний OHV · бак 15 л · 2×220В',
-    description: 'Надійний бензиновий генератор для приватного будинку, майстерні та будівельних об’єктів. Стабілізація напруги AVR, посилена сталева рама та колеса для транспортування.',
-    price: 14900,
-    wholesaleNote: 'Опт від 5 шт. — 12 400 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    image: '../public/catalog/generator.jpg',
-    popularRank: 1,
-    specs: [
-      ['Номінальна / макс. потужність', '3.0 / 3.5 кВт'],
-      ['Обмотка альтернатора', '100% мідь'],
-      ['Об’єм паливного бака', '15 л'],
-      ['Вага брутто / габарити', '44 кг · 61 × 45 × 46 см'],
-      ['Мін. партія для імпорту', 'від 5 шт. (LCL / FCL)']
-    ]
-  },
-  {
-    id: 'hs-cd20',
-    sku: 'BP-CD20BL',
-    category: 'power-tools',
-    brand: 'Haisser',
-    name: 'Шуруповерт безщітковий 20V Li-Ion (2 АКБ + кейс)',
-    shortSpec: '60 Н·м · безщітковий двигун · 2×2.0 А·год · патрон 13 мм',
-    description: 'Компактний ударний дриль-шуруповерт із безщітковим мотором та металевим швидкозатискним патроном. Комплектується двома акумуляторами 20V і зарядним пристроєм.',
-    price: 3450,
-    wholesaleNote: 'Опт від 10 шт. — 2 690 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    image: '../public/catalog/drill.jpg',
-    popularRank: 2,
-    specs: [
-      ['Крутний момент', '60 Н·м (21+3 ступені)'],
-      ['Тип двигуна', 'Безщітковий (Brushless)'],
-      ['Акумулятори в комплекті', '2 × 20V 2.0 А·год'],
-      ['Вага комплекту', '2.8 кг у кейсі'],
-      ['Мін. партія для імпорту', 'від 10 шт. (авіа / море)']
-    ]
-  },
-  {
-    id: 'ft-mma250',
-    sku: 'BP-MMA250',
-    category: 'welding',
-    brand: 'Forte',
-    name: 'Зварювальний інвертор MMA-250D з дисплеєм',
-    shortSpec: '20–250 А · IGBT · електрод 1.6–5.0 мм · Anti-Stick',
-    description: 'Компактний інверторний зварювальний апарат із цифровим дисплеєм, функціями Hot Start, Arc Force та захистом від перегріву. Стабільно працює при зниженій напрузі від 170 В.',
-    price: 4190,
-    wholesaleNote: 'Опт від 10 шт. — 3 280 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    image: '../public/catalog/welding.jpg',
-    popularRank: 3,
-    specs: [
-      ['Діапазон зварювального струму', '20 – 250 А'],
-      ['Діаметр електродів', '1.6 – 5.0 мм'],
-      ['Тривалість ввімкнення (ПВ)', '60% при 250 А'],
-      ['Комплектація', 'Кабелі з тримачем та масою'],
-      ['Мін. партія для імпорту', 'від 10 шт.']
-    ]
-  },
-  {
-    id: 'ft-fl24',
-    sku: 'BP-AC24',
-    category: 'compressors',
-    brand: 'Werk',
-    name: 'Компресор повітряний 24 л · 1.5 кВт (прямий привід)',
-    shortSpec: 'Ресивер 24 л · 206 л/хв · 8 бар · 2 манометри',
-    description: 'Масляний поршневий компресор для СТО, шиномонтажу, фарбування та роботи з пневмоінструментом. Оснащений двома манометрами, регулятором тиску та швидкознімним штуцером.',
-    price: 5650,
-    wholesaleNote: 'Опт від 6 шт. — 4 590 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    image: '../public/catalog/compressor.jpg',
-    popularRank: 4,
-    specs: [
-      ['Об’єм ресивера', '24 л'],
-      ['Продуктивність на вході', '206 л/хв'],
-      ['Робочий тиск / потужність', '8 бар · 1.5 кВт (220 В)'],
-      ['Вага нетто / габарити', '22.5 кг · 58 × 27 × 60 см'],
-      ['Мін. партія для імпорту', 'від 6 шт. (море LCL)']
-    ]
-  },
-  {
-    id: 'gr-lm42',
-    sku: 'BP-LM42E',
-    category: 'garden',
-    brand: 'Grunfeld',
-    name: 'Газонокосарка електрична 1800 Вт · ширина 42 см',
-    shortSpec: '1800 Вт · косіння 42 см · травозбірник 45 л · 5 рівнів',
-    description: 'Маневрена газонокосарка з центральним 5-ступеневим регулюванням висоти скошування (25–75 мм), містким комбінованим травозбірником і складною ручкою.',
-    price: 5290,
-    wholesaleNote: 'Опт від 8 шт. — 4 150 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    image: '../public/catalog/garden.jpg',
-    popularRank: 5,
-    specs: [
-      ['Потужність двигуна', '1800 Вт (220–240 В)'],
-      ['Ширина захоплення', '42 см'],
-      ['Висота скошування', '25 – 75 мм (5 позицій)'],
-      ['Об’єм травозбірника', '45 л'],
-      ['Мін. партія для імпорту', 'від 8 шт.']
-    ]
-  },
-  {
-    id: 'hs-108',
-    sku: 'BP-TK108',
-    category: 'hand-tools',
-    brand: 'Haisser',
-    name: 'Набір інструментів 108 од. Cr-V (1/4" та 1/2")',
-    shortSpec: 'Сталь Cr-V 50BV30 · 72-зубні тріскачки · кейс',
-    description: 'Універсальний професійний набір торцевих головок, біт, карданів і подовжувачів із хром-ванадієвої сталі для автосервісу та домашньої майстерні.',
-    price: 3890,
-    wholesaleNote: 'Опт від 10 шт. — 2 980 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    image: '../public/catalog/toolkit.jpg',
-    popularRank: 6,
-    specs: [
-      ['Кількість предметів', '108 од.'],
-      ['Матеріал', 'Cr-V 50BV30, сатинове покриття'],
-      ['Квадрати приводу', '1/4" та 1/2"'],
-      ['Вага комплекту', '6.4 кг'],
-      ['Мін. партія для імпорту', 'від 10 шт.']
-    ]
-  },
-  {
-    id: 'ft-ig2500',
-    sku: 'BP-IG2500',
-    category: 'generators',
-    brand: 'Forte',
-    name: 'Інверторний генератор 2.5 кВт (тихий кожух)',
-    shortSpec: '2.2 / 2.5 кВт · чиста синусоїда · ECO-режим · 19 кг',
-    description: 'Інверторний генератор із правильною синусоїдою для живлення газових котлів, серверів, медичної та чутливої електроніки. Закритий шумоізоляційний корпус.',
-    price: 17800,
-    wholesaleNote: 'Під замовлення · опт від 4 шт. — 14 600 ₴',
-    availability: 'on-order',
-    stockLabel: 'Під замовлення з Китаю · 25–40 днів',
-    svgKey: 'inverterGen',
-    popularRank: 7,
-    specs: [
-      ['Потужність ном. / макс.', '2.2 / 2.5 кВт (чиста синусоїда)'],
-      ['Рівень шуму (7 м)', '58 дБ'],
-      ['Виходи', '2×220В + 2×USB + 12В'],
-      ['Вага / габарити', '19.5 кг · 49 × 30 × 45 см'],
-      ['Умови поставки', 'Море LCL або авіа (без палива)']
-    ]
-  },
-  {
-    id: 'wk-ag125',
-    sku: 'BP-AG125S',
-    category: 'power-tools',
-    brand: 'Werk',
-    name: 'Болгарка (УШМ) 125 мм · 1100 Вт з регулюванням обертів',
-    shortSpec: '1100 Вт · диск 125 мм · 3000–11000 об/хв · плавний пуск',
-    description: 'Кутова шліфувальна машина з подовженою ручкою, плавним пуском і регулятором частоти обертів для різання, шліфування металу та каменю.',
-    price: 1850,
-    wholesaleNote: 'Опт від 15 шт. — 1 380 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    svgKey: 'grinder',
-    popularRank: 8,
-    specs: [
-      ['Споживана потужність', '1100 Вт'],
-      ['Діаметр диска', '125 мм (різьба M14)'],
-      ['Оберти холостого ходу', '3000 – 11000 об/хв'],
-      ['Вага інструменту', '2.1 кг'],
-      ['Мін. партія для імпорту', 'від 15 шт.']
-    ]
-  },
-  {
-    id: 'ft-mig280',
-    sku: 'BP-MIG280',
-    category: 'welding',
-    brand: 'Forte',
-    name: 'Зварювальний напівавтомат MIG/MMA-280 (без газу / з газом)',
-    shortSpec: 'MIG/MAG + MMA · дріт 0.8–1.0 мм · котушка до 5 кг',
-    description: 'Універсальний напівавтомат 2-в-1 для роботи з флюсовим дротом без балона або в середовищі захисного газу, а також ручного дугового зварювання.',
-    price: 8950,
-    wholesaleNote: 'Під замовлення · опт від 5 шт. — 7 100 ₴',
-    availability: 'on-order',
-    stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    svgKey: 'migWelder',
-    popularRank: 9,
-    specs: [
-      ['Режими роботи', 'MIG / MAG / FLUX / MMA'],
-      ['Діапазон струму', '40 – 280 А'],
-      ['Подача дроту', 'Металевий механізм, котушка 1–5 кг'],
-      ['Вага апарата', '11.8 кг'],
-      ['Мін. партія для імпорту', 'від 5 шт.']
-    ]
-  },
-  {
-    id: 'ft-ac50',
-    sku: 'BP-AC50V',
-    category: 'compressors',
-    brand: 'Forte',
-    name: 'Компресор 2-циліндровий 50 л · 2.2 кВт (420 л/хв)',
-    shortSpec: 'Ресивер 50 л · V-подібний блок · 420 л/хв · 8 бар',
-    description: 'Високопродуктивний двоциліндровий компресор з V-подібним розташуванням поршнів для пневмогайковертів, піскоструминних камер і виробничих ліній.',
-    price: 10900,
-    wholesaleNote: 'Під замовлення · опт від 4 шт. — 8 850 ₴',
-    availability: 'on-order',
-    stockLabel: 'Під замовлення з Китаю · 30–45 днів',
-    svgKey: 'compressor50',
-    popularRank: 10,
-    specs: [
-      ['Об’єм ресивера', '50 л'],
-      ['Продуктивність', '420 л/хв (2 циліндри)'],
-      ['Потужність двигуна', '2.2 кВт (220 В)'],
-      ['Вага брутто', '41 кг'],
-      ['Умови поставки', 'Морська консолідація (LCL)']
-    ]
-  },
-  {
-    id: 'ft-bc430',
-    sku: 'BP-BC430',
-    category: 'garden',
-    brand: 'Forte',
-    name: 'Мотокоса бензинова 2.5 кВт (ніж + шпуля + ремінь)',
-    shortSpec: '52 см³ · 2.5 кВт · цільна штанга 28 мм · ранцевий ремінь',
-    description: 'Потужний тример із хромованим циліндром 52 см³ та нерозбірною штангою з посиленим редуктором для скошування густої трави й порослі.',
-    price: 4250,
-    wholesaleNote: 'Опт від 8 шт. — 3 390 ₴/шт',
-    availability: 'in-stock',
-    stockLabel: 'В наявності на складі в Києві',
-    svgKey: 'brushcutter',
-    popularRank: 11,
-    specs: [
-      ['Двигун', '2-тактний, 52 см³ (2.5 кВт)'],
-      ['Тип штанги', 'Цільна, сталевий вал 28 мм'],
-      ['Комплектація', 'Ніж 3Т, 40Т з побідитом, шпуля, ремінь'],
-      ['Вага', '7.6 кг'],
-      ['Мін. партія для імпорту', 'від 8 шт.']
-    ]
-  },
-  {
-    id: 'hs-ll3d',
-    sku: 'BP-LL3D12',
-    category: 'hand-tools',
-    brand: 'Haisser',
-    name: 'Лазерний рівень 3D (12 ліній, зелений промінь) + штатив',
-    shortSpec: '3×360° зелений діод · дальність до 40 м · Li-Ion АКБ · кейс',
-    description: 'Професійний лазерний нівелір із трьома площинами 360°, самовирівнюванням ±4°, пультом дистанційного керування та магнітним кронштейном у кейсі.',
-    price: 2990,
-    wholesaleNote: 'Опт від 10 шт. — 2 250 ₴/шт',
-    availability: 'on-order',
-    stockLabel: 'Під замовлення з Китаю · авіа 12–16 днів',
-    svgKey: 'laserLevel',
-    popularRank: 12,
-    specs: [
-      ['Площини проєкції', '3 × 360° (12 зелених ліній)'],
-      ['Точність нівелювання', '±0.2 мм/м'],
-      ['Живлення', 'Li-Ion 4000 мА·год + зарядка USB-C'],
-      ['Комплектація', 'Кейс, штатив-мікроліфт, магнітний тримач, пульт'],
-      ['Умови поставки', 'Швидка авіадоставка або збірна партія']
-    ]
-  },
-  {
     id: 'fh-g654e',
     sku: 'FH-G654E',
-    category: 'fiber',
+    category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.654.E (наднизьке згасання)',
     shortSpec: '≤ 0.17 дБ/км @ 1550 нм · ефективна площа ~125 мкм² · 400G/800G',
@@ -361,9 +29,9 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    image: FIBER_IMAGE,
     focus: { x: '49%', y: '58%', scale: '1.95' },
-    popularRank: 7,
+    popularRank: 1,
     specs: [
       ['Стандарт', 'ITU-T G.654.E'],
       ['Згасання при 1550 нм', '≤ 0.17 дБ/км'],
@@ -375,7 +43,7 @@ const PRODUCTS = [
   {
     id: 'fh-om5',
     sku: 'FH-OM5-MMF',
-    category: 'fiber',
+    category: 'multimode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM5 (A1-OM5 MMF широкосмугове)',
     shortSpec: '850–950 нм · SWDM мультиплексування · ЦОД та ШІ-кластери 400G/800G',
@@ -384,9 +52,9 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    image: FIBER_IMAGE,
     focus: { x: '81%', y: '50%', scale: '1.95' },
-    popularRank: 8,
+    popularRank: 2,
     specs: [
       ['Стандарт', 'A1-OM5 MMF (Wideband Multimode)'],
       ['Робочий діапазон EMB', '850 – 950 нм (SWDM)'],
@@ -398,7 +66,7 @@ const PRODUCTS = [
   {
     id: 'fh-om4pro',
     sku: 'FH-OM4PRO',
-    category: 'fiber',
+    category: 'multimode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM4 PRO (A1-OM4 PRO MMF)',
     shortSpec: 'Багатомодове OM4 PRO · 850 нм · висока смуга пропускання 100G/400G',
@@ -407,9 +75,9 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    image: FIBER_IMAGE,
     focus: { x: '13%', y: '66%', scale: '1.95' },
-    popularRank: 9,
+    popularRank: 3,
     specs: [
       ['Стандарт', 'A1-OM4 PRO MMF'],
       ['Робоча довжина хвилі', '850 / 1300 нм'],
@@ -421,7 +89,7 @@ const PRODUCTS = [
   {
     id: 'fh-g657a2',
     sku: 'FH-G657A2',
-    category: 'fiber',
+    category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.657.A2 (стійке до вигинів)',
     shortSpec: 'Одномодове G.657.A2 · радіус вигину від 7.5 мм · FTTH / FTTB',
@@ -430,9 +98,9 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт від 10 котушок',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    image: FIBER_IMAGE,
     focus: { x: '45%', y: '20%', scale: '2.05' },
-    popularRank: 10,
+    popularRank: 4,
     specs: [
       ['Стандарт', 'ITU-T G.657.A2 (сумісне з G.652.D)'],
       ['Мін. радіус вигину', '7.5 мм'],
@@ -444,7 +112,7 @@ const PRODUCTS = [
   {
     id: 'fh-g657a1-165',
     sku: 'FH-G657A1-165',
-    category: 'fiber',
+    category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome 165µm G.657.A1 (зменшений діаметр)',
     shortSpec: 'Покриття 165 мкм · G.657.A1 · висока щільність · FTTH та мікрокабель',
@@ -453,9 +121,9 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт від 10 котушок',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    image: FIBER_IMAGE,
     focus: { x: '62%', y: '18%', scale: '2.05' },
-    popularRank: 11,
+    popularRank: 5,
     specs: [
       ['Стандарт', 'ITU-T G.657.A1 (покриття 165 мкм)'],
       ['Діаметр покриття', '165 мкм (компакт-серія)'],
@@ -467,7 +135,7 @@ const PRODUCTS = [
   {
     id: 'fh-mcf',
     sku: 'FH-MCF',
-    category: 'fiber',
+    category: 'specialty',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome Multi-Core Fiber (багатожильне)',
     shortSpec: 'Multi-Core · кілька сердечників в одному волокні · магістралі й ЦОД',
@@ -476,9 +144,9 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка · оптова ціна за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 25–40 днів',
-    image: '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg',
+    image: FIBER_IMAGE,
     focus: { x: '19%', y: '22%', scale: '2.05' },
-    popularRank: 12,
+    popularRank: 6,
     specs: [
       ['Тип волокна', 'Multi-Core Fiber (багатосердечникове)'],
       ['Конструкція', 'Кілька незалежних сердечників у єдиній оболонці'],
@@ -515,14 +183,11 @@ function escapeHtml(str) {
 }
 
 function renderProductMedia(product, focused = true) {
-  if (product.image) {
-    if (focused && product.focus) {
-      const style = `--fx:${product.focus.x};--fy:${product.focus.y};--fs:${product.focus.scale}`;
-      return `<img class="is-focused" style="${style}" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
-    }
-    return `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
+  if (focused && product.focus) {
+    const style = `--fx:${product.focus.x};--fy:${product.focus.y};--fs:${product.focus.scale}`;
+    return `<img class="is-focused" style="${style}" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
   }
-  return `<div class="product-svg-stage">${SVG_SCHEMATICS[product.svgKey] || ''}</div>`;
+  return `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
 }
 
 (() => {
@@ -533,7 +198,6 @@ function renderProductMedia(product, focused = true) {
   const clearSearchBtn = document.querySelector('#catalog-search-clear');
   const sortSelect = document.querySelector('#catalog-sort');
   const categoryTabs = document.querySelector('#category-tabs');
-  const availabilityTabs = document.querySelector('#availability-tabs');
   const resetFiltersBtn = document.querySelector('#reset-filters');
 
   const cartCountEl = document.querySelector('#cart-count');
@@ -569,7 +233,6 @@ function renderProductMedia(product, focused = true) {
 
   let state = {
     category: 'all',
-    availability: 'all',
     query: '',
     sort: 'popular'
   };
@@ -638,7 +301,6 @@ function renderProductMedia(product, focused = true) {
     const q = state.query.trim().toLowerCase();
     const list = PRODUCTS.filter(p => {
       if (state.category !== 'all' && p.category !== state.category) return false;
-      if (state.availability !== 'all' && p.availability !== state.availability) return false;
       if (q) {
         const hay = `${p.name} ${p.brand} ${p.sku} ${p.shortSpec} ${CATEGORY_LABELS[p.category]}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -658,7 +320,7 @@ function renderProductMedia(product, focused = true) {
 
   function renderCatalog() {
     const filtered = getFilteredProducts();
-    countEl.textContent = `Показано ${filtered.length} з ${PRODUCTS.length} товарів`;
+    countEl.textContent = `Показано ${filtered.length} з ${PRODUCTS.length} позицій`;
 
     if (filtered.length === 0) {
       grid.innerHTML = '';
@@ -744,7 +406,7 @@ function renderProductMedia(product, focused = true) {
       cartBody.innerHTML = `
         <div style="text-align:center;padding:34px 12px;color:var(--muted)">
           <p style="font-family:var(--font-display);font-weight:700;color:var(--ink);margin-bottom:6px">Кошик порожній</p>
-          <p style="margin:0;font-size:.9rem">Додайте інструменти або обладнання з каталогу, щоб оформити замовлення або оптовий запит.</p>
+          <p style="margin:0;font-size:.9rem">Додайте позиції оптоволокна з каталогу, щоб оформити замовлення або оптовий запит.</p>
         </div>`;
       cartTotalEl.textContent = '0 ₴';
       cartCheckout.hidden = true;
@@ -803,16 +465,6 @@ function renderProductMedia(product, focused = true) {
     renderCatalog();
   });
 
-  availabilityTabs.addEventListener('click', event => {
-    const btn = event.target.closest('[data-avail]');
-    if (!btn) return;
-    state.availability = btn.dataset.avail;
-    for (const tab of availabilityTabs.querySelectorAll('.avail-tab')) {
-      tab.classList.toggle('is-active', tab === btn);
-    }
-    renderCatalog();
-  });
-
   searchInput.addEventListener('input', () => {
     state.query = searchInput.value;
     clearSearchBtn.hidden = !state.query;
@@ -833,15 +485,12 @@ function renderProductMedia(product, focused = true) {
   });
 
   resetFiltersBtn.addEventListener('click', () => {
-    state = { category: 'all', availability: 'all', query: '', sort: 'popular' };
+    state = { category: 'all', query: '', sort: 'popular' };
     searchInput.value = '';
     clearSearchBtn.hidden = true;
     sortSelect.value = 'popular';
     for (const tab of categoryTabs.querySelectorAll('.filter-tab')) {
       tab.classList.toggle('is-active', tab.dataset.category === 'all');
-    }
-    for (const tab of availabilityTabs.querySelectorAll('.avail-tab')) {
-      tab.classList.toggle('is-active', tab.dataset.avail === 'all');
     }
     renderCatalog();
   });
