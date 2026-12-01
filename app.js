@@ -47,9 +47,14 @@ form.addEventListener('input', event => {
   request.hidden = true;
 });
 
-const initialMode = new URLSearchParams(location.search).get('mode');
+const params = new URLSearchParams(location.search);
+const initialMode = params.get('mode');
 if (initialMode && [...form.elements.mode.options].some(opt => opt.value === initialMode)) {
   form.elements.mode.value = initialMode;
+}
+const initialProduct = params.get('product');
+if (initialProduct && form.elements.product) {
+  form.elements.product.value = initialProduct;
 }
 
 for (const link of document.querySelectorAll('[data-mode]')) {
