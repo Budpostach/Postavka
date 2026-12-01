@@ -14,7 +14,7 @@ const CATEGORY_LABELS = {
   specialty: 'Багатожильне (MCF)'
 };
 
-const FIBER_IMAGE = '../public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg';
+const FIBER_IMAGE = '/public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg';
 
 const PRODUCTS = [
   {
