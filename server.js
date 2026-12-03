@@ -75,10 +75,10 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
     {
       id: 'fh-g657a2',
       title: 'Оптоволокно FiberHome G.657.A2 (стійке до вигинів)',
-      description: 'Одномодове оптичне волокно FiberHome G.657.A2 зі зниженою чутливістю до макровигинів. FTTH / FTTB.',
+      description: 'Одномодове оптичне волокно FiberHome G.657.A2. Котушки 50.4 км та 60.4 км з цінами від $27.3/км (1,242 ₴/км) до $28.3/км (1,288 ₴/км).',
       link: `${baseUrl}/katalog/#fh-g657a2`,
       image_link: `${baseUrl}/src/assets/images/fiber_g657a2_spool_1796223206257.jpg`,
-      price: '10800 UAH',
+      price: '1242 UAH',
       availability: 'preorder',
       brand: 'FiberHome'
     },
