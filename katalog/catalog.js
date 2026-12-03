@@ -14,8 +14,6 @@ const CATEGORY_LABELS = {
   specialty: 'Багатожильне (MCF)'
 };
 
-const FIBER_IMAGE = '/public/assets/aistudio/6fb8fa35-4959-4108-a78d-23c124cf834c_1caca356.jpg';
-
 const PRODUCTS = [
   {
     id: 'fh-g654e',
@@ -29,8 +27,7 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: FIBER_IMAGE,
-    focus: { x: '49%', y: '58%', scale: '1.95' },
+    image: '/src/assets/images/fiber_g654e_spool_1796223204389.jpg',
     popularRank: 1,
     specs: [
       ['Стандарт', 'ITU-T G.654.E'],
@@ -52,8 +49,7 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: FIBER_IMAGE,
-    focus: { x: '81%', y: '50%', scale: '1.95' },
+    image: '/src/assets/images/fiber_om5_spool_1796223204992.jpg',
     popularRank: 2,
     specs: [
       ['Стандарт', 'A1-OM5 MMF (Wideband Multimode)'],
@@ -75,8 +71,7 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: FIBER_IMAGE,
-    focus: { x: '13%', y: '66%', scale: '1.95' },
+    image: '/src/assets/images/fiber_om4_spool_1796223205349.jpg',
     popularRank: 3,
     specs: [
       ['Стандарт', 'A1-OM4 PRO MMF'],
@@ -98,8 +93,7 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт від 10 котушок',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: FIBER_IMAGE,
-    focus: { x: '45%', y: '20%', scale: '2.05' },
+    image: '/src/assets/images/fiber_g657a2_spool_1796223206257.jpg',
     popularRank: 4,
     specs: [
       ['Стандарт', 'ITU-T G.657.A2 (сумісне з G.652.D)'],
@@ -121,8 +115,7 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка 25.2 км · опт від 10 котушок',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: FIBER_IMAGE,
-    focus: { x: '62%', y: '18%', scale: '2.05' },
+    image: '/src/assets/images/fiber_g657a1_spool_1796223206552.jpg',
     popularRank: 5,
     specs: [
       ['Стандарт', 'ITU-T G.657.A1 (покриття 165 мкм)'],
@@ -144,8 +137,7 @@ const PRODUCTS = [
     wholesaleNote: 'Котушка · оптова ціна за обсягом',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 25–40 днів',
-    image: FIBER_IMAGE,
-    focus: { x: '19%', y: '22%', scale: '2.05' },
+    image: '/src/assets/images/fiber_mcf_spool_1796223207205.jpg',
     popularRank: 6,
     specs: [
       ['Тип волокна', 'Multi-Core Fiber (багатосердечникове)'],
