@@ -45,20 +45,20 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
     {
       id: 'fh-g654e',
       title: 'Оптоволокно FiberHome G.654.E (наднизьке згасання)',
-      description: 'Магістральне одномодове волокно FiberHome G.654.E з наднизьким загасанням та збільшеною ефективною площею (~125 мкм²). 400G/800G.',
+      description: 'Магістральне одномодове волокно FiberHome G.654.E з наднизьким загасанням та збільшеною ефективною площею. 400G/800G.',
       link: `${baseUrl}/katalog/#fh-g654e`,
       image_link: `${baseUrl}/src/assets/images/fiber_g654e_spool_1796223204389.jpg`,
-      price: '26500 UAH',
+      price: '1274 UAH',
       availability: 'preorder',
       brand: 'FiberHome'
     },
     {
       id: 'fh-om5',
       title: 'Оптоволокно FiberHome OM5 (A1-OM5 MMF широкосмугове)',
-      description: 'Широкосмугове багатомодове волокно FiberHome OM5, оптимізоване для SWDM 850–950 нм. ЦОД та ШІ-кластери 400G/800G.',
+      description: 'Широкосмугове багатомодове волокно FiberHome OM5, оптимізоване для SWDM 850–950 нм. ЦОД та ШІ-кластери.',
       link: `${baseUrl}/katalog/#fh-om5`,
       image_link: `${baseUrl}/src/assets/images/fiber_om5_spool_1796223204992.jpg`,
-      price: '22400 UAH',
+      price: '1274 UAH',
       availability: 'preorder',
       brand: 'FiberHome'
     },
@@ -68,7 +68,7 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
       description: 'Високопродуктивне багатомодове оптичне волокно FiberHome серії OM4 PRO для дата-центрів та корпоративних мереж.',
       link: `${baseUrl}/katalog/#fh-om4pro`,
       image_link: `${baseUrl}/src/assets/images/fiber_om4_spool_1796223205349.jpg`,
-      price: '18600 UAH',
+      price: '1274 UAH',
       availability: 'preorder',
       brand: 'FiberHome'
     },
@@ -88,7 +88,7 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
       description: 'Ультратонке одномодове волокно FiberHome G.657.A1 з покриттям 165 мкм. Висока щільність, FTTH та мікрокабель.',
       link: `${baseUrl}/katalog/#fh-g657a1-165`,
       image_link: `${baseUrl}/src/assets/images/fiber_g657a1_spool_1796223206552.jpg`,
-      price: '11400 UAH',
+      price: '1274 UAH',
       availability: 'preorder',
       brand: 'FiberHome'
     },
@@ -98,7 +98,77 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
       description: 'Багатожильне оптичне волокно FiberHome (Multi-Core Fiber) з кількома сердечниками. Магістралі й ЦОД.',
       link: `${baseUrl}/katalog/#fh-mcf`,
       image_link: `${baseUrl}/src/assets/images/fiber_mcf_spool_1796223207205.jpg`,
-      price: '34900 UAH',
+      price: '1350 UAH',
+      availability: 'preorder',
+      brand: 'FiberHome'
+    },
+    {
+      id: 'fh-g652d',
+      title: 'Оптоволокно FiberHome G.652.D (стандартне одномодове)',
+      description: 'Класичне одномодове оптичне волокно FiberHome G.652.D з нульовою водяною вершиною (Zero Water Peak).',
+      link: `${baseUrl}/katalog/#fh-g652d`,
+      image_link: `${baseUrl}/src/assets/images/fiber_g654e_spool_1796223204389.jpg`,
+      price: '1274 UAH',
+      availability: 'preorder',
+      brand: 'FiberHome'
+    },
+    {
+      id: 'fh-g657b3',
+      title: 'Оптоволокно FiberHome G.657.B3 (надстійке до вигинів)',
+      description: 'Спеціалізоване одномодове волокно FiberHome G.657.B3 з ультрамалим допустимим радіусом вигину (до 5 мм).',
+      link: `${baseUrl}/katalog/#fh-g657b3`,
+      image_link: `${baseUrl}/src/assets/images/fiber_g657a2_spool_1796223206257.jpg`,
+      price: '1318 UAH',
+      availability: 'preorder',
+      brand: 'FiberHome'
+    },
+    {
+      id: 'fh-om3',
+      title: 'Оптоволокно FiberHome OM3 (A1-OM3 MMF для 10G/40G)',
+      description: 'Оптимізоване лазером багатомодове волокно FiberHome OM3 (50/125 мкм) для ліній 10GbE та 40GbE.',
+      link: `${baseUrl}/katalog/#fh-om3`,
+      image_link: `${baseUrl}/src/assets/images/fiber_om4_spool_1796223205349.jpg`,
+      price: '1274 UAH',
+      availability: 'preorder',
+      brand: 'FiberHome'
+    },
+    {
+      id: 'fh-om2',
+      title: 'Оптоволокно FiberHome OM2 (A1-OM2 MMF локальні мережі)',
+      description: 'Багатомодове оптичне волокно FiberHome OM2 (50/125 мкм) для локальних та кампусних мереж.',
+      link: `${baseUrl}/katalog/#fh-om2`,
+      image_link: `${baseUrl}/src/assets/images/fiber_om5_spool_1796223204992.jpg`,
+      price: '1274 UAH',
+      availability: 'preorder',
+      brand: 'FiberHome'
+    },
+    {
+      id: 'fh-pz-single',
+      title: 'Оптоволокно FiberHome PureAccess G.657.A1 (для абонентських вводів)',
+      description: 'Спеціалізована серія PureAccess для абонентських дроп-кабелів та підключення останньої милі.',
+      link: `${baseUrl}/katalog/#fh-pz-single`,
+      image_link: `${baseUrl}/src/assets/images/fiber_g657a1_spool_1796223206552.jpg`,
+      price: '1297 UAH',
+      availability: 'preorder',
+      brand: 'FiberHome'
+    },
+    {
+      id: 'fh-arm-fiber',
+      title: 'Оптоволокно FiberHome ArmorCore (посилене для суворих умов)',
+      description: 'Посилене оптичне волокно FiberHome з підвищеною стійкістю до механічних навантажень та натягу.',
+      link: `${baseUrl}/katalog/#fh-arm-fiber`,
+      image_link: `${baseUrl}/src/assets/images/fiber_mcf_spool_1796223207205.jpg`,
+      price: '1411 UAH',
+      availability: 'preorder',
+      brand: 'FiberHome'
+    },
+    {
+      id: 'fh-g657a2-025',
+      title: 'Оптоволокно FiberHome G657A2, 0.25mm (для виробництва кабелю)',
+      description: 'Single-mode fiber, for further cable-manufacturing, Not finished cable with outer PVC jacket. USD 30.30/km.',
+      link: `${baseUrl}/katalog/#fh-g657a2-025`,
+      image_link: `${baseUrl}/src/assets/images/fiber_g657a2_spool_1796223206257.jpg`,
+      price: '1379 UAH',
       availability: 'preorder',
       brand: 'FiberHome'
     }
