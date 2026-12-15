@@ -11,7 +11,8 @@ const GOOGLE_FORM_CATALOG = Object.assign({
 const CATEGORY_LABELS = {
   'single-mode': 'Одномодове (SMF)',
   multimode: 'Багатомодове (MMF)',
-  specialty: 'Багатожильне (MCF)'
+  specialty: 'Багатожильне (MCF)',
+  batteries: 'Акумулятори EVE'
 };
 
 const PRODUCTS = [
@@ -295,6 +296,50 @@ const PRODUCTS = [
       ['Призначення', 'Single-mode fiber for further cable-manufacturing (Not finished cable with outer PVC jacket)'],
       ['Ціна FOB Hong Kong', 'USD 30.30 / км'],
       ['Мін. партія для імпорту', 'від 1 котушки (авіа / море)']
+    ]
+  },
+  {
+    id: 'eve-18650-35v',
+    sku: 'EVE-18650-35V',
+    category: 'batteries',
+    brand: 'EVE Energy',
+    name: 'Акумулятор EVE 18650/35V (3.5Ah, Grade A)',
+    shortSpec: '3600 pcs · 18 boxes · EXW RMB 10.25/pc (~$1.42 / 65 ₴)',
+    description: 'Li-ion акумулятор EVE 18650 35V (3.5Ah). Партія: 3,600 шт., повних 18 коробок. EXW ціна: RMB 10.25 за шт. (~$1.42 / 65 ₴). Grade A cells.',
+    price: 65,
+    wholesaleNote: 'EXW RMB 10.25/pc · 3,600 шт. (18 коробок)',
+    availability: 'in-stock',
+    stockLabel: 'В наявності · 3,600 шт (18 коробок)',
+    image: '/public/assets/aistudio/image_20181e18.png',
+    popularRank: 14,
+    specs: [
+      ['Модель', '18650/35V (3.5Ah)'],
+      ['Кількість', '3,600 pcs (18 full boxes)'],
+      ['Ціна EXW', 'RMB 10.25 / pc (~$1.42 / 65 ₴)'],
+      ['Якість', 'Grade A Cells'],
+      ['Тип', 'Li-ion NCM Cylindrical Cell']
+    ]
+  },
+  {
+    id: 'eve-21700-50pl',
+    sku: 'EVE-21700-50PL',
+    category: 'batteries',
+    brand: 'EVE Energy',
+    name: 'Акумулятор EVE 21700/50PL (Grade A)',
+    shortSpec: '1040 pcs · 8 boxes · EXW RMB 22/pc (~$3.06 / 139 ₴)',
+    description: 'Li-ion акумулятор EVE 21700/50PL. Партія: 1,040 шт., повних 8 коробок. EXW ціна: RMB 22 за шт. (~$3.06 / 139 ₴). Grade A cells.',
+    price: 139,
+    wholesaleNote: 'EXW RMB 22/pc · 1,040 шт. (8 коробок)',
+    availability: 'in-stock',
+    stockLabel: 'В наявності · 1,040 шт (8 коробок)',
+    image: '/public/assets/aistudio/image_20181e18.png',
+    popularRank: 15,
+    specs: [
+      ['Модель', '21700/50PL'],
+      ['Кількість', '1,040 pcs (8 full boxes)'],
+      ['Ціна EXW', 'RMB 22 / pc (~$3.06 / 139 ₴)'],
+      ['Якість', 'Grade A Cells'],
+      ['Тип', 'Li-ion NCM Cylindrical Cell']
     ]
   }
 ];
