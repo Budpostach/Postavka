@@ -310,7 +310,7 @@ const PRODUCTS = [
     wholesaleNote: '$1.42 / pc (65 ₴) · 3,600 шт. (18 коробок)',
     availability: 'in-stock',
     stockLabel: 'В наявності · 3,600 шт (18 коробок)',
-    image: '../public/assets/aistudio/image_20181e18.png',
+    image: '/src/assets/images/battery_eve.png',
     popularRank: 14,
     specs: [
       ['Модель', '18650/35V (3.5Ah)'],
@@ -332,7 +332,7 @@ const PRODUCTS = [
     wholesaleNote: '$3.06 / pc (139 ₴) · 1,040 шт. (8 коробок)',
     availability: 'in-stock',
     stockLabel: 'В наявності · 1,040 шт (8 коробок)',
-    image: '../public/assets/aistudio/image_20181e18.png',
+    image: '/src/assets/images/battery_eve.png',
     popularRank: 15,
     specs: [
       ['Модель', '21700/50PL'],

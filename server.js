@@ -177,7 +177,7 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
       title: 'Акумулятор EVE 18650/35V (3.5Ah, Grade A)',
       description: 'Li-ion акумулятор EVE 18650 35V (3.5Ah). 3,600 шт. (18 коробок). Ціна: $1.42 / 65 ₴.',
       link: `${baseUrl}/katalog/#eve-18650-35v`,
-      image_link: `${baseUrl}/public/assets/aistudio/image_20181e18.png`,
+      image_link: `${baseUrl}/src/assets/images/battery_eve.png`,
       price: '65 UAH',
       availability: 'in_stock',
       brand: 'EVE Energy'
@@ -187,7 +187,7 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
       title: 'Акумулятор EVE 21700/50PL (Grade A)',
       description: 'Li-ion акумулятор EVE 21700/50PL. 1,040 шт. (8 коробок). Ціна: $3.06 / 139 ₴.',
       link: `${baseUrl}/katalog/#eve-21700-50pl`,
-      image_link: `${baseUrl}/public/assets/aistudio/image_20181e18.png`,
+      image_link: `${baseUrl}/src/assets/images/battery_eve.png`,
       price: '139 UAH',
       availability: 'in_stock',
       brand: 'EVE Energy'
