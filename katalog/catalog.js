@@ -12,7 +12,8 @@ const CATEGORY_LABELS = {
   'single-mode': 'Одномодове (SMF)',
   multimode: 'Багатомодове (MMF)',
   specialty: 'Багатожильне (MCF)',
-  batteries: 'Акумулятори EVE'
+  batteries: 'Акумулятори EVE',
+  metals: 'Промислові метали'
 };
 
 const PRODUCTS = [
@@ -341,6 +342,38 @@ const PRODUCTS = [
       ['Якість', 'Grade A Cells'],
       ['Тип', 'Li-ion NCM Cylindrical Cell']
     ]
+  },
+  {
+    id: 'smc-lead-shot',
+    sku: 'LEAD-SHOT-01',
+    category: 'metals',
+    brand: 'Postavka',
+    name: 'Свинцевий дріб / Сплав (Lead Shot / Lead Alloy Shot)',
+    shortSpec: 'Ø 0.25–20 мм · Чистота Pb ≥99.996% · Плотність 11.34 г/см³',
+    description: 'Високоякісний свинцевий дріб та дріб зі свинцевого сплаву від перевіреного заводу-виробника. Основна сировина для свинцево-кислотних акумуляторів, радіаційного захисту та промислових сплавів.',
+    price: 14500,
+    wholesaleNote: 'Прямі заводські поставки',
+    availability: 'on-order',
+    stockLabel: 'Під замовлення з Китаю',
+    image: '/src/assets/images/lead_shot_1.jpg',
+    images: [
+      '/src/assets/images/lead_shot_1.jpg',
+      '/src/assets/images/lead_shot_2.jpg',
+      '/src/assets/images/lead_shot_3.jpg',
+      '/src/assets/images/lead_shot_4.jpg',
+      '/src/assets/images/lead_shot_5.jpg'
+    ],
+    popularRank: 16,
+    specs: [
+      ['Виробник', 'Завод-виробник (Китай)'],
+      ['Чистота (Purity)', 'Pb ≥ 99,996%'],
+      ['Розмір часток (Size)', 'Φ0,25 мм – Φ20 мм'],
+      ['Твердість (Hardness)', '11,3 HV'],
+      ['Щільність (Density)', '11,34 г/см³'],
+      ['Температура плавлення', '320 °C'],
+      ['Хімічний склад', 'Pb ≥ 99,9%, Zn 0,02%, Sn 0,01%, Cu 0,014%, Fe 0,01%, Al 0,01%, O 0,01%'],
+      ['Мін. партія', 'Узгоджується з заводом (авіа / море)']
+    ]
   }
 ];
 
@@ -556,7 +589,39 @@ function renderProductMedia(product, focused = true) {
     activeModalProduct = product;
     modalQty = 1;
     pmQty.textContent = '1';
-    pmMedia.innerHTML = renderProductMedia(product);
+
+    const productImages = product.images && product.images.length > 0 ? product.images : [product.image];
+    if (productImages.length > 1) {
+      pmMedia.innerHTML = `
+        <div class="product-gallery">
+          <div class="product-gallery-main">
+            <img id="pm-active-img" src="${escapeHtml(productImages[0])}" alt="${escapeHtml(product.name)}" loading="lazy">
+          </div>
+          <div class="product-gallery-thumbs">
+            ${productImages.map((imgUrl, idx) => `
+              <button type="button" class="product-thumb-btn ${idx === 0 ? 'is-active' : ''}" data-thumb-src="${escapeHtml(imgUrl)}">
+                <img src="${escapeHtml(imgUrl)}" alt="" loading="lazy">
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      const thumbsContainer = pmMedia.querySelector('.product-gallery-thumbs');
+      if (thumbsContainer) {
+        thumbsContainer.addEventListener('click', e => {
+          const btn = e.target.closest('[data-thumb-src]');
+          if (!btn) return;
+          const newSrc = btn.dataset.thumbSrc;
+          const mainImg = pmMedia.querySelector('#pm-active-img');
+          if (mainImg) mainImg.src = newSrc;
+          for (const b of thumbsContainer.querySelectorAll('.product-thumb-btn')) {
+            b.classList.toggle('is-active', b === btn);
+          }
+        });
+      }
+    } else {
+      pmMedia.innerHTML = renderProductMedia(product);
+    }
     pmSpecs.innerHTML = product.specs.map(([label, value]) => `
       <div class="product-dialog-spec-row">
         <span>${escapeHtml(label)}</span>

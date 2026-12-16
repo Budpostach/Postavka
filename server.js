@@ -191,6 +191,16 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
       price: '139 UAH',
       availability: 'in_stock',
       brand: 'EVE Energy'
+    },
+    {
+      id: 'smc-lead-shot',
+      title: 'Свинцевий дріб / Сплав (Lead Shot / Lead Alloy Shot)',
+      description: 'Високоякісний свинцевий дріб та дріб зі свинцевого сплаву. Чистота Pb ≥99.996%, густина 11.34 г/см³.',
+      link: `${baseUrl}/katalog/#smc-lead-shot`,
+      image_link: `${baseUrl}/src/assets/images/smc_lead_shot.jpg`,
+      price: '14500 UAH',
+      availability: 'preorder',
+      brand: 'Postavka'
     }
   ];
 
