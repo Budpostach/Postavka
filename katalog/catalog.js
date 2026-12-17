@@ -20,6 +20,8 @@ const PRODUCTS = [
   {
     id: 'fh-g654e',
     sku: 'FH-G654E',
+    image: '/public/images/products/fiber_g654e_spool_1796223204389.jpg',
+    images: ['/public/images/products/fiber_g654e_spool_1796223204389.jpg'],
     category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.654.E (наднизьке згасання)',
@@ -29,7 +31,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28/км (1,274 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '/src/assets/images/fiber_g654e_spool_1796223204389.jpg',
     popularRank: 1,
     specs: [
       ['Стандарт', 'ITU-T G.654.E'],
@@ -42,6 +43,8 @@ const PRODUCTS = [
   {
     id: 'fh-om5',
     sku: 'FH-OM5-MMF',
+    image: '/public/images/products/fiber_om5_spool_1796223204992.jpg',
+    images: ['/public/images/products/fiber_om5_spool_1796223204992.jpg'],
     category: 'multimode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM5 (A1-OM5 MMF широкосмугове)',
@@ -51,7 +54,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28/км (1,274 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '/src/assets/images/fiber_om5_spool_1796223204992.jpg',
     popularRank: 2,
     specs: [
       ['Стандарт', 'A1-OM5 MMF (Wideband Multimode)'],
@@ -64,6 +66,8 @@ const PRODUCTS = [
   {
     id: 'fh-om4pro',
     sku: 'FH-OM4PRO',
+    image: '/public/images/products/fiber_om4_spool_1796223205349.jpg',
+    images: ['/public/images/products/fiber_om4_spool_1796223205349.jpg'],
     category: 'multimode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM4 PRO (A1-OM4 PRO MMF)',
@@ -73,7 +77,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28/км (1,274 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '/src/assets/images/fiber_om4_spool_1796223205349.jpg',
     popularRank: 3,
     specs: [
       ['Стандарт', 'A1-OM4 PRO MMF'],
@@ -86,6 +89,8 @@ const PRODUCTS = [
   {
     id: 'fh-g657a2',
     sku: 'FH-G657A2',
+    image: '/public/images/products/fiber_g657a2_spool_1796223206257.jpg',
+    images: ['/public/images/products/fiber_g657a2_spool_1796223206257.jpg'],
     category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.657.A2 (стійке до вигинів)',
@@ -95,7 +100,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $27.3/км (1,242 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: '/src/assets/images/fiber_g657a2_spool_1796223206257.jpg',
     popularRank: 4,
     specs: [
       ['Стандарт', 'ITU-T G.657.A2 (Single mode)'],
@@ -108,6 +112,8 @@ const PRODUCTS = [
   {
     id: 'fh-g657a1-165',
     sku: 'FH-G657A1-165',
+    image: '/public/images/products/fiber_g657a1_spool_1796223206552.jpg',
+    images: ['/public/images/products/fiber_g657a1_spool_1796223206552.jpg'],
     category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome 165µm G.657.A1 (зменшений діаметр)',
@@ -117,7 +123,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28/км (1,274 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: '/src/assets/images/fiber_g657a1_spool_1796223206552.jpg',
     popularRank: 5,
     specs: [
       ['Стандарт', 'ITU-T G.657.A1 (покриття 165 мкм)'],
@@ -130,6 +135,8 @@ const PRODUCTS = [
   {
     id: 'fh-mcf',
     sku: 'FH-MCF',
+    image: '/public/images/products/fiber_mcf_spool_1796223207205.jpg',
+    images: ['/public/images/products/fiber_mcf_spool_1796223207205.jpg'],
     category: 'specialty',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome Multi-Core Fiber (багатожильне)',
@@ -139,7 +146,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $29.7/км (1,350 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 25–40 днів',
-    image: '/src/assets/images/fiber_mcf_spool_1796223207205.jpg',
     popularRank: 6,
     specs: [
       ['Тип волокна', 'Multi-Core Fiber (багатосердечникове)'],
@@ -152,6 +158,8 @@ const PRODUCTS = [
   {
     id: 'fh-g652d',
     sku: 'FH-G652D',
+    image: '/public/images/products/fiber_g654e_spool_1796223204389.jpg',
+    images: ['/public/images/products/fiber_g654e_spool_1796223204389.jpg'],
     category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.652.D (стандартне одномодове)',
@@ -161,7 +169,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28/км (1,274 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: '/src/assets/images/fiber_g654e_spool_1796223204389.jpg',
     popularRank: 7,
     specs: [
       ['Стандарт', 'ITU-T G.652.D (Standard SMF)'],
@@ -174,6 +181,8 @@ const PRODUCTS = [
   {
     id: 'fh-g657b3',
     sku: 'FH-G657B3',
+    image: '/public/images/products/fiber_g657a2_spool_1796223206257.jpg',
+    images: ['/public/images/products/fiber_g657a2_spool_1796223206257.jpg'],
     category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.657.B3 (надстійке до вигинів)',
@@ -183,7 +192,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $29/км (1,318 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: '/src/assets/images/fiber_g657a2_spool_1796223206257.jpg',
     popularRank: 8,
     specs: [
       ['Стандарт', 'ITU-T G.657.B3 (Extreme Bend-Insensitive)'],
@@ -196,6 +204,8 @@ const PRODUCTS = [
   {
     id: 'fh-om3',
     sku: 'FH-OM3-MMF',
+    image: '/public/images/products/fiber_om4_spool_1796223205349.jpg',
+    images: ['/public/images/products/fiber_om4_spool_1796223205349.jpg'],
     category: 'multimode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM3 (A1-OM3 MMF для 10G/40G)',
@@ -205,7 +215,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28/км (1,274 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '/src/assets/images/fiber_om4_spool_1796223205349.jpg',
     popularRank: 9,
     specs: [
       ['Стандарт', 'ITU-T G.651.1 / A1-OM3 MMF'],
@@ -218,6 +227,8 @@ const PRODUCTS = [
   {
     id: 'fh-om2',
     sku: 'FH-OM2-MMF',
+    image: '/public/images/products/fiber_om5_spool_1796223204992.jpg',
+    images: ['/public/images/products/fiber_om5_spool_1796223204992.jpg'],
     category: 'multimode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM2 (A1-OM2 MMF локальні мережі)',
@@ -227,7 +238,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28/км (1,274 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 20–35 днів',
-    image: '/src/assets/images/fiber_om5_spool_1796223204992.jpg',
     popularRank: 10,
     specs: [
       ['Стандарт', 'A1-OM2 MMF (50/125 мкм)'],
@@ -239,6 +249,8 @@ const PRODUCTS = [
   {
     id: 'fh-pz-single',
     sku: 'FH-PZ-G657A1',
+    image: '/public/images/products/fiber_g657a1_spool_1796223206552.jpg',
+    images: ['/public/images/products/fiber_g657a1_spool_1796223206552.jpg'],
     category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome PureAccess G.657.A1 (для абонентських вводів)',
@@ -248,7 +260,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $28.5/км (1,297 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 18–30 днів',
-    image: '/src/assets/images/fiber_g657a1_spool_1796223206552.jpg',
     popularRank: 11,
     specs: [
       ['Стандарт', 'ITU-T G.657.A1 / G.652.D (PureAccess Series)'],
@@ -260,6 +271,8 @@ const PRODUCTS = [
   {
     id: 'fh-arm-fiber',
     sku: 'FH-ARMOR-CORE',
+    image: '/public/images/products/fiber_mcf_spool_1796223207205.jpg',
+    images: ['/public/images/products/fiber_mcf_spool_1796223207205.jpg'],
     category: 'specialty',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome ArmorCore (посилене для суворих умов)',
@@ -269,7 +282,6 @@ const PRODUCTS = [
     wholesaleNote: 'Від $31/км (1,411 ₴/км) за обсягом закупівлі',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · 25–40 днів',
-    image: '/src/assets/images/fiber_mcf_spool_1796223207205.jpg',
     popularRank: 12,
     specs: [
       ['Тип волокна', 'ArmorCore Reinforced Specialty Fiber'],
@@ -281,6 +293,8 @@ const PRODUCTS = [
   {
     id: 'fh-g657a2-025',
     sku: 'FH-G657A2-025',
+    image: '/public/images/products/fiber_g657a2_spool_1796223206257.jpg',
+    images: ['/public/images/products/fiber_g657a2_spool_1796223206257.jpg'],
     category: 'single-mode',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G657A2, 0.25mm (для виробництва кабелю)',
@@ -290,7 +304,6 @@ const PRODUCTS = [
     wholesaleNote: '$30.30/км (1,379 ₴/км) FOB Hong Kong',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю · FOB Hong Kong',
-    image: '/src/assets/images/fiber_g657a2_spool_1796223206257.jpg',
     popularRank: 13,
     specs: [
       ['Модель', 'G657A2, 0.25mm'],
@@ -302,6 +315,8 @@ const PRODUCTS = [
   {
     id: 'eve-18650-35v',
     sku: 'EVE-18650-35V',
+    image: '/public/images/products/battery_eve.png',
+    images: ['/public/images/products/battery_eve.png'],
     category: 'batteries',
     brand: 'EVE Energy',
     name: 'Акумулятор EVE 18650/35V (3.5Ah, Grade A)',
@@ -311,7 +326,6 @@ const PRODUCTS = [
     wholesaleNote: '$1.42 / pc (65 ₴) · 3,600 шт. (18 коробок)',
     availability: 'in-stock',
     stockLabel: 'В наявності · 3,600 шт (18 коробок)',
-    image: '/src/assets/images/battery_eve.png',
     popularRank: 14,
     specs: [
       ['Модель', '18650/35V (3.5Ah)'],
@@ -324,6 +338,8 @@ const PRODUCTS = [
   {
     id: 'eve-21700-50pl',
     sku: 'EVE-21700-50PL',
+    image: '/public/images/products/battery_eve.png',
+    images: ['/public/images/products/battery_eve.png'],
     category: 'batteries',
     brand: 'EVE Energy',
     name: 'Акумулятор EVE 21700/50PL (Grade A)',
@@ -333,7 +349,6 @@ const PRODUCTS = [
     wholesaleNote: '$3.06 / pc (139 ₴) · 1,040 шт. (8 коробок)',
     availability: 'in-stock',
     stockLabel: 'В наявності · 1,040 шт (8 коробок)',
-    image: '/src/assets/images/battery_eve.png',
     popularRank: 15,
     specs: [
       ['Модель', '21700/50PL'],
@@ -346,6 +361,12 @@ const PRODUCTS = [
   {
     id: 'smc-lead-shot',
     sku: 'LEAD-SHOT-01',
+    image: '/public/images/products/product-1.jpg',
+    images: [
+      '/public/images/products/product-1.jpg',
+      '/public/images/products/product-2.jpg',
+      '/public/images/products/product-3.jpg'
+    ],
     category: 'metals',
     brand: 'Postavka',
     name: 'Свинцевий дріб / Сплав (Lead Shot / Lead Alloy Shot)',
@@ -355,12 +376,6 @@ const PRODUCTS = [
     wholesaleNote: 'Прямі заводські поставки',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю',
-    image: '/images/products/product-1.jpg',
-    images: [
-      '/images/products/product-1.jpg',
-      '/images/products/product-2.jpg',
-      '/images/products/product-3.jpg'
-    ],
     popularRank: 16,
     specs: [
       ['Виробник', 'Завод-виробник (Китай)'],
@@ -765,6 +780,31 @@ function renderProductCardMedia(product) {
   });
 
   grid.addEventListener('click', event => {
+    const prevBtn = event.target.closest('.card-carousel-prev');
+    if (prevBtn) {
+      event.stopPropagation();
+      event.preventDefault();
+      const carousel = prevBtn.closest('.card-carousel');
+      updateCarousel(carousel, -1);
+      return;
+    }
+    const nextBtn = event.target.closest('.card-carousel-next');
+    if (nextBtn) {
+      event.stopPropagation();
+      event.preventDefault();
+      const carousel = nextBtn.closest('.card-carousel');
+      updateCarousel(carousel, 1);
+      return;
+    }
+    const dot = event.target.closest('.card-dot');
+    if (dot) {
+      event.stopPropagation();
+      event.preventDefault();
+      const carousel = dot.closest('.card-carousel');
+      const idx = parseInt(dot.dataset.index, 10);
+      setCarouselIndex(carousel, idx);
+      return;
+    }
     const addBtn = event.target.closest('[data-add-cart]');
     if (addBtn) {
       addToCart(addBtn.dataset.addCart, 1);
