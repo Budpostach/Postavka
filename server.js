@@ -197,7 +197,7 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
       title: 'Свинцевий дріб / Сплав (Lead Shot / Lead Alloy Shot)',
       description: 'Високоякісний свинцевий дріб та дріб зі свинцевого сплаву. Чистота Pb ≥99.996%, густина 11.34 г/см³.',
       link: `${baseUrl}/katalog/#smc-lead-shot`,
-      image_link: `${baseUrl}/src/assets/images/smc_lead_shot.jpg`,
+      image_link: `${baseUrl}/images/products/product-1.jpg`,
       price: '14500 UAH',
       availability: 'preorder',
       brand: 'Postavka'
@@ -232,6 +232,8 @@ app.get(['/feed.xml', '/google-shopping.xml'], (req, res) => {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.send(xml);
 });
+
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(
   express.static(__dirname, {

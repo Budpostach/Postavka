@@ -355,13 +355,11 @@ const PRODUCTS = [
     wholesaleNote: 'Прямі заводські поставки',
     availability: 'on-order',
     stockLabel: 'Під замовлення з Китаю',
-    image: '/src/assets/images/lead_shot_1.jpg',
+    image: '/images/products/product-1.jpg',
     images: [
-      '/src/assets/images/lead_shot_1.jpg',
-      '/src/assets/images/lead_shot_2.jpg',
-      '/src/assets/images/lead_shot_3.jpg',
-      '/src/assets/images/lead_shot_4.jpg',
-      '/src/assets/images/lead_shot_5.jpg'
+      '/images/products/product-1.jpg',
+      '/images/products/product-2.jpg',
+      '/images/products/product-3.jpg'
     ],
     popularRank: 16,
     specs: [
@@ -408,6 +406,25 @@ function renderProductMedia(product, focused = true) {
     return `<img class="is-focused" style="${style}" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
   }
   return `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer">`;
+}
+
+function renderProductCardMedia(product) {
+  const imgs = product.images && product.images.length > 0 ? product.images : [product.image];
+  if (imgs.length <= 1) {
+    return `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(product.name)}" loading="lazy" data-open-product="${escapeHtml(product.id)}">`;
+  }
+  return `
+    <div class="card-carousel" data-carousel-id="${escapeHtml(product.id)}" data-current="0">
+      <div class="card-carousel-track" style="transform: translateX(0%)">
+        ${imgs.map(img => `<img src="${escapeHtml(img)}" alt="${escapeHtml(product.name)}" loading="lazy" data-open-product="${escapeHtml(product.id)}">`).join('')}
+      </div>
+      <button type="button" class="card-carousel-prev" aria-label="Попередня">&#10094;</button>
+      <button type="button" class="card-carousel-next" aria-label="Наступна">&#10095;</button>
+      <div class="card-carousel-dots">
+        ${imgs.map((_, i) => `<span class="card-dot ${i === 0 ? 'is-active' : ''}" data-index="${i}"></span>`).join('')}
+      </div>
+    </div>
+  `;
 }
 
 (() => {
@@ -560,8 +577,8 @@ function renderProductMedia(product, focused = true) {
 
       return `
         <article class="product-card" data-product-id="${escapeHtml(product.id)}">
-          <div class="product-media" data-open-product="${escapeHtml(product.id)}">
-            ${renderProductMedia(product)}
+          <div class="product-media">
+            ${renderProductCardMedia(product)}
           </div>
           <div class="product-body">
             <div class="product-kicker">${escapeHtml(CATEGORY_LABELS[product.category])} · ${escapeHtml(product.brand)} · ${escapeHtml(product.sku)}</div>
