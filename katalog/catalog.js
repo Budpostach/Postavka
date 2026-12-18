@@ -615,45 +615,103 @@ function renderProductCardMedia(product) {
     }).join('');
   }
 
-  function openProductModal(productId) {
+  function openProductModal(productId, initialIndex = 0) {
     const product = PRODUCTS.find(p => p.id === productId);
     if (!product) return;
     activeModalProduct = product;
     modalQty = 1;
     pmQty.textContent = '1';
+    modalActiveIndex = initialIndex;
 
     const productImages = product.images && product.images.length > 0 ? product.images : [product.image];
-    if (productImages.length > 1) {
+
+    function renderModalGallery() {
+      const currentImg = productImages[modalActiveIndex] || productImages[0];
       pmMedia.innerHTML = `
-        <div class="product-gallery">
-          <div class="product-gallery-main">
-            <img id="pm-active-img" src="${escapeHtml(productImages[0])}" alt="${escapeHtml(product.name)}" loading="lazy">
+        <div class="modal-gallery" data-modal-gallery="${escapeHtml(product.id)}">
+          <div class="modal-gallery-main">
+            <img id="pm-active-img" src="${escapeHtml(currentImg)}" alt="${escapeHtml(product.name)}" loading="lazy" style="cursor:zoom-in">
+            ${productImages.length > 1 ? `
+              <button type="button" class="modal-gallery-prev" aria-label="Попередня">&#10094;</button>
+              <button type="button" class="modal-gallery-next" aria-label="Наступна">&#10095;</button>
+              <div class="modal-gallery-dots">
+                ${productImages.map((_, i) => `<span class="modal-dot ${i === modalActiveIndex ? 'is-active' : ''}" data-modal-dot="${i}"></span>`).join('')}
+              </div>
+            ` : ''}
           </div>
-          <div class="product-gallery-thumbs">
-            ${productImages.map((imgUrl, idx) => `
-              <button type="button" class="product-thumb-btn ${idx === 0 ? 'is-active' : ''}" data-thumb-src="${escapeHtml(imgUrl)}">
-                <img src="${escapeHtml(imgUrl)}" alt="" loading="lazy">
-              </button>
-            `).join('')}
-          </div>
+          ${productImages.length > 1 ? `
+            <div class="product-gallery-thumbs">
+              ${productImages.map((imgUrl, idx) => `
+                <button type="button" class="product-thumb-btn ${idx === modalActiveIndex ? 'is-active' : ''}" data-thumb-index="${idx}">
+                  <img src="${escapeHtml(imgUrl)}" alt="" loading="lazy">
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
       `;
-      const thumbsContainer = pmMedia.querySelector('.product-gallery-thumbs');
-      if (thumbsContainer) {
-        thumbsContainer.addEventListener('click', e => {
-          const btn = e.target.closest('[data-thumb-src]');
-          if (!btn) return;
-          const newSrc = btn.dataset.thumbSrc;
-          const mainImg = pmMedia.querySelector('#pm-active-img');
-          if (mainImg) mainImg.src = newSrc;
-          for (const b of thumbsContainer.querySelectorAll('.product-thumb-btn')) {
-            b.classList.toggle('is-active', b === btn);
-          }
+
+      const galleryEl = pmMedia.querySelector('.modal-gallery');
+      if (galleryEl) {
+        const prevBtn = galleryEl.querySelector('.modal-gallery-prev');
+        const nextBtn = galleryEl.querySelector('.modal-gallery-next');
+        const thumbs = galleryEl.querySelectorAll('.product-thumb-btn');
+        const dots = galleryEl.querySelectorAll('.modal-dot');
+        const mainImg = galleryEl.querySelector('#pm-active-img');
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            modalActiveIndex = (modalActiveIndex - 1 + productImages.length) % productImages.length;
+            renderModalGallery();
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            modalActiveIndex = (modalActiveIndex + 1) % productImages.length;
+            renderModalGallery();
+          });
+        }
+        thumbs.forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            modalActiveIndex = parseInt(btn.dataset.thumbIndex, 10);
+            renderModalGallery();
+          });
         });
+        dots.forEach(dot => {
+          dot.addEventListener('click', e => {
+            e.stopPropagation();
+            modalActiveIndex = parseInt(dot.dataset.modalDot, 10);
+            renderModalGallery();
+          });
+        });
+        if (mainImg) {
+          mainImg.addEventListener('click', () => {
+            openLightbox(productImages, modalActiveIndex);
+          });
+        }
+
+        let touchX = 0;
+        galleryEl.addEventListener('touchstart', e => {
+          touchX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        galleryEl.addEventListener('touchend', e => {
+          const diff = e.changedTouches[0].screenX - touchX;
+          if (Math.abs(diff) > 40) {
+            if (diff < 0) {
+              modalActiveIndex = (modalActiveIndex + 1) % productImages.length;
+            } else {
+              modalActiveIndex = (modalActiveIndex - 1 + productImages.length) % productImages.length;
+            }
+            renderModalGallery();
+          }
+        }, { passive: true });
       }
-    } else {
-      pmMedia.innerHTML = renderProductMedia(product);
     }
+
+    renderModalGallery();
     pmSpecs.innerHTML = product.specs.map(([label, value]) => `
       <div class="product-dialog-spec-row">
         <span>${escapeHtml(label)}</span>
@@ -739,6 +797,27 @@ function renderProductCardMedia(product) {
     document.body.style.overflow = '';
   }
 
+  function updateCarousel(carousel, direction) {
+    const productId = carousel.dataset.carouselId;
+    const product = PRODUCTS.find(p => p.id === productId);
+    if (!product || !product.images) return;
+    let current = parseInt(carousel.dataset.current || '0', 10);
+    current = (current + direction + product.images.length) % product.images.length;
+    setCarouselIndex(carousel, current);
+  }
+
+  function setCarouselIndex(carousel, index) {
+    carousel.dataset.current = String(index);
+    const track = carousel.querySelector('.card-carousel-track');
+    if (track) {
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }
+    const dots = carousel.querySelectorAll('.card-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('is-active', idx === index);
+    });
+  }
+
   categoryTabs.addEventListener('click', event => {
     const btn = event.target.closest('[data-category]');
     if (!btn) return;
@@ -812,7 +891,13 @@ function renderProductCardMedia(product) {
     }
     const openTrigger = event.target.closest('[data-open-product]');
     if (openTrigger) {
-      openProductModal(openTrigger.dataset.openProduct);
+      const productId = openTrigger.dataset.openProduct;
+      const carousel = openTrigger.closest('.product-card')?.querySelector('.card-carousel');
+      let slideIdx = 0;
+      if (carousel) {
+        slideIdx = parseInt(carousel.dataset.current || '0', 10);
+      }
+      openProductModal(productId, slideIdx);
     }
   });
 
