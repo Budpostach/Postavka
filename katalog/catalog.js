@@ -8,12 +8,49 @@ const GOOGLE_FORM_CATALOG = Object.assign({
   }
 }, window.POSTAVKA_GOOGLE_FORM || {});
 
-const CATEGORY_LABELS = {
-  'single-mode': 'Одномодове (SMF)',
-  multimode: 'Багатомодове (MMF)',
-  specialty: 'Багатожильне (MCF)',
-  batteries: 'Акумулятори EVE',
-  metals: 'Промислові метали'
+const CATEGORY_TREE = {
+  all: {
+    label: 'Усі позиції',
+    title: 'Каталог продукції з Китаю — Postavka',
+    h1: 'Каталог продукції з Китаю',
+    intro: 'Прямі поставки оптичного волокна FiberHome, літій-іонних акумуляторів EVE та промислових металів напряму від виробників в Україну.',
+    breadcrumb: 'Усі позиції'
+  },
+  fiber: {
+    label: 'Оптоволокно',
+    title: 'Каталог оптоволокна FiberHome — Postavka',
+    h1: 'Каталог оптоволокна з Китаю',
+    intro: 'Оптичне волокно FiberHome напряму від виробника для телеком-операторів, FTTH-мереж, дата-центрів і виробництва кабелю — постачання котушками авіа- та морськими партіями в Україну.',
+    breadcrumb: 'Оптоволокно',
+    subcategories: {
+      all: 'Усі типи волокна',
+      smf: 'Одномодове (SMF)',
+      mmf: 'Багатомодове (MMF)',
+      multicore: 'Багатожильне (Multi-Core)'
+    }
+  },
+  batteries: {
+    label: 'Акумулятори',
+    title: 'Акумулятори EVE Grade A — Postavka',
+    h1: 'Акумулятори EVE Energy (Grade A)',
+    intro: 'Літій-іонні циліндричні акумулятори EVE 18650 та 21700 у наявності та під замовлення — Grade A елементи з перевірених партій.',
+    breadcrumb: 'Акумулятори',
+    subcategories: {
+      all: 'Усі акумулятори',
+      eve: 'Акумулятори EVE'
+    }
+  },
+  metals: {
+    label: 'Промислові метали',
+    title: 'Промислові метали та свинець — Postavka',
+    h1: 'Промислові метали та сплави',
+    intro: 'Високоякісний свинцевий дріб та сировина для акумуляторного виробництва і промисловості від надійних заводів Китаю.',
+    breadcrumb: 'Промислові метали',
+    subcategories: {
+      all: 'Усі метали',
+      lead: 'Свинець та сплави'
+    }
+  }
 };
 
 const PRODUCTS = [
@@ -22,7 +59,8 @@ const PRODUCTS = [
     sku: 'FH-G654E',
     image: '/public/images/products/fiber_g654e_spool_1796223204389.jpg',
     images: ['/public/images/products/fiber_g654e_spool_1796223204389.jpg'],
-    category: 'single-mode',
+    category: 'fiber',
+    subcategory: 'smf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.654.E (наднизьке згасання)',
     shortSpec: 'Магістральне · від 1,274 ₴/км ($28/км) · 400G/800G',
@@ -45,7 +83,8 @@ const PRODUCTS = [
     sku: 'FH-OM5-MMF',
     image: '/public/images/products/fiber_om5_spool_1796223204992.jpg',
     images: ['/public/images/products/fiber_om5_spool_1796223204992.jpg'],
-    category: 'multimode',
+    category: 'fiber',
+    subcategory: 'mmf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM5 (A1-OM5 MMF широкосмугове)',
     shortSpec: 'Широкосмугове MMF · від 1,274 ₴/км ($28/км) · SWDM 850–950 нм',
@@ -68,7 +107,8 @@ const PRODUCTS = [
     sku: 'FH-OM4PRO',
     image: '/public/images/products/fiber_om4_spool_1796223205349.jpg',
     images: ['/public/images/products/fiber_om4_spool_1796223205349.jpg'],
-    category: 'multimode',
+    category: 'fiber',
+    subcategory: 'mmf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM4 PRO (A1-OM4 PRO MMF)',
     shortSpec: 'Багатомодове OM4 PRO · від 1,274 ₴/км ($28/км) · 100G/400G',
@@ -91,7 +131,8 @@ const PRODUCTS = [
     sku: 'FH-G657A2',
     image: '/public/images/products/fiber_g657a2_spool_1796223206257.jpg',
     images: ['/public/images/products/fiber_g657a2_spool_1796223206257.jpg'],
-    category: 'single-mode',
+    category: 'fiber',
+    subcategory: 'smf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.657.A2 (стійке до вигинів)',
     shortSpec: 'Одномодове G.657.A2 · 50.4км / 60.4км · від 1,242 ₴/км ($27.3/км)',
@@ -114,7 +155,8 @@ const PRODUCTS = [
     sku: 'FH-G657A1-165',
     image: '/public/images/products/fiber_g657a1_spool_1796223206552.jpg',
     images: ['/public/images/products/fiber_g657a1_spool_1796223206552.jpg'],
-    category: 'single-mode',
+    category: 'fiber',
+    subcategory: 'smf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome 165µm G.657.A1 (зменшений діаметр)',
     shortSpec: 'Покриття 165 мкм · від 1,274 ₴/км ($28/км) · висока щільність',
@@ -137,7 +179,8 @@ const PRODUCTS = [
     sku: 'FH-MCF',
     image: '/public/images/products/fiber_mcf_spool_1796223207205.jpg',
     images: ['/public/images/products/fiber_mcf_spool_1796223207205.jpg'],
-    category: 'specialty',
+    category: 'fiber',
+    subcategory: 'multicore',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome Multi-Core Fiber (багатожильне)',
     shortSpec: 'Multi-Core · від 1,350 ₴/км ($29.7/км) · кілька сердечників',
@@ -160,7 +203,8 @@ const PRODUCTS = [
     sku: 'FH-G652D',
     image: '/public/images/products/fiber_g654e_spool_1796223204389.jpg',
     images: ['/public/images/products/fiber_g654e_spool_1796223204389.jpg'],
-    category: 'single-mode',
+    category: 'fiber',
+    subcategory: 'smf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.652.D (стандартне одномодове)',
     shortSpec: 'Стандартне SMF G.652.D · від 1,274 ₴/км ($28/км) · магістралі та мережі доступу',
@@ -183,7 +227,8 @@ const PRODUCTS = [
     sku: 'FH-G657B3',
     image: '/public/images/products/fiber_g657a2_spool_1796223206257.jpg',
     images: ['/public/images/products/fiber_g657a2_spool_1796223206257.jpg'],
-    category: 'single-mode',
+    category: 'fiber',
+    subcategory: 'smf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G.657.B3 (надстійке до вигинів)',
     shortSpec: 'Екстремальний вигин 5 мм · від 1,318 ₴/км ($29/км) · внутрішній монтаж',
@@ -206,7 +251,8 @@ const PRODUCTS = [
     sku: 'FH-OM3-MMF',
     image: '/public/images/products/fiber_om4_spool_1796223205349.jpg',
     images: ['/public/images/products/fiber_om4_spool_1796223205349.jpg'],
-    category: 'multimode',
+    category: 'fiber',
+    subcategory: 'mmf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM3 (A1-OM3 MMF для 10G/40G)',
     shortSpec: 'Багатомодове OM3 · від 1,274 ₴/км ($28/км) · ЦОД та корпоративні мережі',
@@ -229,7 +275,8 @@ const PRODUCTS = [
     sku: 'FH-OM2-MMF',
     image: '/public/images/products/fiber_om5_spool_1796223204992.jpg',
     images: ['/public/images/products/fiber_om5_spool_1796223204992.jpg'],
-    category: 'multimode',
+    category: 'fiber',
+    subcategory: 'mmf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome OM2 (A1-OM2 MMF локальні мережі)',
     shortSpec: 'Багатомодове OM2 · від 1,274 ₴/км ($28/км) · локальні та кампусні мережі',
@@ -251,7 +298,8 @@ const PRODUCTS = [
     sku: 'FH-PZ-G657A1',
     image: '/public/images/products/fiber_g657a1_spool_1796223206552.jpg',
     images: ['/public/images/products/fiber_g657a1_spool_1796223206552.jpg'],
-    category: 'single-mode',
+    category: 'fiber',
+    subcategory: 'smf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome PureAccess G.657.A1 (для абонентських вводів)',
     shortSpec: 'Абонентське G.657.A1 · від 1,297 ₴/км ($28.5/км) · дроп-кабелі FTTx',
@@ -273,7 +321,8 @@ const PRODUCTS = [
     sku: 'FH-ARMOR-CORE',
     image: '/public/images/products/fiber_mcf_spool_1796223207205.jpg',
     images: ['/public/images/products/fiber_mcf_spool_1796223207205.jpg'],
-    category: 'specialty',
+    category: 'fiber',
+    subcategory: 'multicore',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome ArmorCore (посилене для суворих умов)',
     shortSpec: 'Армоване/Посилене · від 1,411 ₴/км ($31/км) · важкі умови прокладання',
@@ -295,7 +344,8 @@ const PRODUCTS = [
     sku: 'FH-G657A2-025',
     image: '/public/images/products/fiber_g657a2_spool_1796223206257.jpg',
     images: ['/public/images/products/fiber_g657a2_spool_1796223206257.jpg'],
-    category: 'single-mode',
+    category: 'fiber',
+    subcategory: 'smf',
     brand: 'FiberHome',
     name: 'Оптоволокно FiberHome G657A2, 0.25mm (для виробництва кабелю)',
     shortSpec: 'G657A2 0.25мм · 1,379 ₴/км ($30.30/км) · FOB Hong Kong',
@@ -318,6 +368,7 @@ const PRODUCTS = [
     image: '/public/images/products/battery_eve.png',
     images: ['/public/images/products/battery_eve.png'],
     category: 'batteries',
+    subcategory: 'eve',
     brand: 'EVE Energy',
     name: 'Акумулятор EVE 18650/35V (3.5Ah, Grade A)',
     shortSpec: '3600 pcs · 18 boxes · $1.42 / pc (65 ₴)',
@@ -341,6 +392,7 @@ const PRODUCTS = [
     image: '/public/images/products/battery_eve.png',
     images: ['/public/images/products/battery_eve.png'],
     category: 'batteries',
+    subcategory: 'eve',
     brand: 'EVE Energy',
     name: 'Акумулятор EVE 21700/50PL (Grade A)',
     shortSpec: '1040 pcs · 8 boxes · $3.06 / pc (139 ₴)',
@@ -361,13 +413,16 @@ const PRODUCTS = [
   {
     id: 'smc-lead-shot',
     sku: 'LEAD-SHOT-01',
-    image: '/public/images/products/product-1.jpg',
+    image: '/public/images/products/Gemini_Generated_Image_438ccc1c505c0b66.jpeg',
     images: [
-      '/public/images/products/product-1.jpg',
-      '/public/images/products/product-2.jpg',
-      '/public/images/products/product-3.jpg'
+      '/public/images/products/Gemini_Generated_Image_438ccc1c505c0b66.jpeg',
+      '/public/images/products/Gemini_Generated_Image_438ccc1c505c0b66 (1).jpeg',
+      '/public/images/products/Gemini_Generated_Image_438ccc1c505c0b66 (2).jpeg',
+      '/public/images/products/Gemini_Generated_Image_438ccc1c505c0b66 (3).jpeg',
+      '/public/images/products/Gemini_Generated_Image_438ccc1c505c0b66 (4).jpeg'
     ],
     category: 'metals',
+    subcategory: 'lead',
     brand: 'Postavka',
     name: 'Свинцевий дріб / Сплав (Lead Shot / Lead Alloy Shot)',
     shortSpec: 'Ø 0.25–20 мм · Чистота Pb ≥99.996% · Плотність 11.34 г/см³',
@@ -415,6 +470,12 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function getProductCategoryLabel(product) {
+  const main = CATEGORY_TREE[product.category]?.label || product.category;
+  const sub = CATEGORY_TREE[product.category]?.subcategories?.[product.subcategory] || '';
+  return sub && product.subcategory !== 'all' ? `${main} / ${sub}` : main;
+}
+
 function renderProductMedia(product, focused = true) {
   if (focused && product.focus) {
     const style = `--fx:${product.focus.x};--fy:${product.focus.y};--fs:${product.focus.scale}`;
@@ -450,6 +511,7 @@ function renderProductCardMedia(product) {
   const clearSearchBtn = document.querySelector('#catalog-search-clear');
   const sortSelect = document.querySelector('#catalog-sort');
   const categoryTabs = document.querySelector('#category-tabs');
+  const subcategoryTabsContainer = document.querySelector('#subcategory-tabs');
   const resetFiltersBtn = document.querySelector('#reset-filters');
 
   const cartCountEl = document.querySelector('#cart-count');
@@ -483,8 +545,15 @@ function renderProductCardMedia(product) {
   const toastTextEl = document.querySelector('#cart-toast-text');
   const toastOpenBtn = document.querySelector('#cart-toast-open');
 
+  const lightboxModal = document.querySelector('#lightbox-modal');
+  const lightboxImg = document.querySelector('#lightbox-img');
+  const lightboxClose = document.querySelector('#lightbox-close');
+  const lightboxPrev = document.querySelector('#lightbox-prev');
+  const lightboxNext = document.querySelector('#lightbox-next');
+
   let state = {
     category: 'all',
+    subcategory: 'all',
     query: '',
     sort: 'popular'
   };
@@ -492,7 +561,50 @@ function renderProductCardMedia(product) {
   let cart = loadCart();
   let activeModalProduct = null;
   let modalQty = 1;
+  let modalActiveIndex = 0;
   let toastTimer = null;
+
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+
+  function openLightbox(images, index = 0) {
+    lightboxImages = images;
+    lightboxIndex = index;
+    if (!lightboxImages || lightboxImages.length === 0) return;
+    lightboxImg.src = lightboxImages[lightboxIndex];
+    lightboxModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightboxModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxModal) {
+    lightboxModal.addEventListener('click', e => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+  }
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', e => {
+      e.stopPropagation();
+      if (lightboxImages.length > 0) {
+        lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+        lightboxImg.src = lightboxImages[lightboxIndex];
+      }
+    });
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', e => {
+      e.stopPropagation();
+      if (lightboxImages.length > 0) {
+        lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+        lightboxImg.src = lightboxImages[lightboxIndex];
+      }
+    });
+  }
 
   function loadCart() {
     try {
@@ -549,12 +661,86 @@ function renderProductCardMedia(product) {
     }, 3600);
   }
 
+  function readUrlState() {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('category');
+    const sub = params.get('subcategory');
+    if (cat && CATEGORY_TREE[cat]) {
+      state.category = cat;
+      state.subcategory = (sub && CATEGORY_TREE[cat].subcategories && CATEGORY_TREE[cat].subcategories[sub]) ? sub : 'all';
+    }
+  }
+
+  function updateUrlState() {
+    const url = new URL(window.location);
+    if (state.category === 'all') {
+      url.searchParams.delete('category');
+      url.searchParams.delete('subcategory');
+    } else {
+      url.searchParams.set('category', state.category);
+      if (state.subcategory === 'all') {
+        url.searchParams.delete('subcategory');
+      } else {
+        url.searchParams.set('subcategory', state.subcategory);
+      }
+    }
+    window.history.replaceState({}, '', url);
+  }
+
+  function updatePageHeaders() {
+    const tree = CATEGORY_TREE[state.category] || CATEGORY_TREE.all;
+    let h1Text = tree.h1;
+    let introText = tree.intro;
+    let titleText = tree.title;
+    let bcText = tree.breadcrumb;
+
+    if (state.category !== 'all' && state.subcategory !== 'all' && tree.subcategories && tree.subcategories[state.subcategory]) {
+      const subLabel = tree.subcategories[state.subcategory];
+      h1Text = `${tree.h1} — ${subLabel}`;
+      titleText = `${subLabel} (${tree.label}) — Postavka`;
+      bcText = `${tree.label} / ${subLabel}`;
+    }
+
+    document.title = titleText;
+    const h1El = document.querySelector('#page-h1');
+    const introEl = document.querySelector('#page-intro');
+    const bcEl = document.querySelector('#bc-current');
+    if (h1El) h1El.textContent = h1Text;
+    if (introEl) introEl.textContent = introText;
+    if (bcEl) bcEl.textContent = bcText;
+
+    // Update main category tabs active state
+    if (categoryTabs) {
+      for (const tab of categoryTabs.querySelectorAll('.filter-tab')) {
+        tab.classList.toggle('is-active', tab.dataset.category === state.category);
+      }
+    }
+  }
+
+  function renderSubcategoryTabs() {
+    const tree = CATEGORY_TREE[state.category];
+    if (!tree || !tree.subcategories || Object.keys(tree.subcategories).length <= 1) {
+      if (subcategoryTabsContainer) subcategoryTabsContainer.hidden = true;
+      return;
+    }
+
+    if (subcategoryTabsContainer) {
+      subcategoryTabsContainer.hidden = false;
+      subcategoryTabsContainer.innerHTML = Object.entries(tree.subcategories).map(([subKey, subLabel]) => `
+        <button type="button" class="sub-filter-tab ${state.subcategory === subKey ? 'is-active' : ''}" data-subcategory="${escapeHtml(subKey)}">${escapeHtml(subLabel)}</button>
+      `).join('');
+    }
+  }
+
   function getFilteredProducts() {
     const q = state.query.trim().toLowerCase();
     const list = PRODUCTS.filter(p => {
-      if (state.category !== 'all' && p.category !== state.category) return false;
+      if (state.category !== 'all') {
+        if (p.category !== state.category) return false;
+        if (state.subcategory !== 'all' && p.subcategory !== state.subcategory) return false;
+      }
       if (q) {
-        const hay = `${p.name} ${p.brand} ${p.sku} ${p.shortSpec} ${CATEGORY_LABELS[p.category]}`.toLowerCase();
+        const hay = `${p.name} ${p.brand} ${p.sku} ${p.shortSpec} ${getProductCategoryLabel(p)}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -596,7 +782,7 @@ function renderProductCardMedia(product) {
             ${renderProductCardMedia(product)}
           </div>
           <div class="product-body">
-            <div class="product-kicker">${escapeHtml(CATEGORY_LABELS[product.category])} · ${escapeHtml(product.brand)} · ${escapeHtml(product.sku)}</div>
+            <div class="product-kicker">${escapeHtml(getProductCategoryLabel(product))} · ${escapeHtml(product.brand)} · ${escapeHtml(product.sku)}</div>
             <h3 class="product-title" data-open-product="${escapeHtml(product.id)}">${escapeHtml(product.name)}</h3>
             <p class="product-specs">${escapeHtml(product.shortSpec)}</p>
             <p class="product-stock ${stockClass}">${escapeHtml(product.stockLabel)}</p>
@@ -718,7 +904,7 @@ function renderProductCardMedia(product) {
         <strong>${escapeHtml(value)}</strong>
       </div>
     `).join('');
-    pmKicker.textContent = `${CATEGORY_LABELS[product.category]} · ${product.brand} · Арт. ${product.sku}`;
+    pmKicker.textContent = `${getProductCategoryLabel(product)} · ${product.brand} · Арт. ${product.sku}`;
     pmTitle.textContent = product.name;
     pmStock.textContent = product.stockLabel;
     pmStock.className = `product-stock ${product.availability === 'in-stock' ? 'in-stock' : 'on-order'}`;
@@ -748,7 +934,7 @@ function renderProductCardMedia(product) {
       cartBody.innerHTML = `
         <div style="text-align:center;padding:34px 12px;color:var(--muted)">
           <p style="font-family:var(--font-display);font-weight:700;color:var(--ink);margin-bottom:6px">Кошик порожній</p>
-          <p style="margin:0;font-size:.9rem">Додайте позиції оптоволокна з каталогу, щоб оформити замовлення або оптовий запит.</p>
+          <p style="margin:0;font-size:.9rem">Додайте позиції з каталогу, щоб оформити замовлення або оптовий запит.</p>
         </div>`;
       cartTotalEl.textContent = '0 ₴';
       cartCheckout.hidden = true;
@@ -822,11 +1008,26 @@ function renderProductCardMedia(product) {
     const btn = event.target.closest('[data-category]');
     if (!btn) return;
     state.category = btn.dataset.category;
-    for (const tab of categoryTabs.querySelectorAll('.filter-tab')) {
-      tab.classList.toggle('is-active', tab === btn);
-    }
+    state.subcategory = 'all';
+    renderSubcategoryTabs();
+    updatePageHeaders();
+    updateUrlState();
     renderCatalog();
   });
+
+  if (subcategoryTabsContainer) {
+    subcategoryTabsContainer.addEventListener('click', event => {
+      const btn = event.target.closest('[data-subcategory]');
+      if (!btn) return;
+      state.subcategory = btn.dataset.subcategory;
+      for (const tab of subcategoryTabsContainer.querySelectorAll('.sub-filter-tab')) {
+        tab.classList.toggle('is-active', tab === btn);
+      }
+      updatePageHeaders();
+      updateUrlState();
+      renderCatalog();
+    });
+  }
 
   searchInput.addEventListener('input', () => {
     state.query = searchInput.value;
@@ -848,13 +1049,13 @@ function renderProductCardMedia(product) {
   });
 
   resetFiltersBtn.addEventListener('click', () => {
-    state = { category: 'all', query: '', sort: 'popular' };
+    state = { category: 'all', subcategory: 'all', query: '', sort: 'popular' };
     searchInput.value = '';
     clearSearchBtn.hidden = true;
     sortSelect.value = 'popular';
-    for (const tab of categoryTabs.querySelectorAll('.filter-tab')) {
-      tab.classList.toggle('is-active', tab.dataset.category === 'all');
-    }
+    renderSubcategoryTabs();
+    updatePageHeaders();
+    updateUrlState();
     renderCatalog();
   });
 
@@ -973,6 +1174,7 @@ function renderProductCardMedia(product) {
     if (event.key === 'Escape') {
       if (!productModal.hidden) closeProductModal();
       if (!cartDrawer.hidden) closeCartDrawer();
+      if (!lightboxModal.hidden) closeLightbox();
     }
   });
 
@@ -1056,6 +1258,21 @@ function renderProductCardMedia(product) {
     }
   });
 
+  // Expose filter application for header mega-menu instant switching
+  window.applyCatalogFilter = function(cat, sub) {
+    state.category = cat || 'all';
+    state.subcategory = sub || 'all';
+    renderSubcategoryTabs();
+    updatePageHeaders();
+    updateUrlState();
+    renderCatalog();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Initialize state from URL params if present
+  readUrlState();
+  renderSubcategoryTabs();
+  updatePageHeaders();
   updateCartBadge();
   renderCatalog();
 })();

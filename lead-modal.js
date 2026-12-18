@@ -192,3 +192,175 @@ const GOOGLE_FORM = Object.assign({
     statusEl.hidden = false;
   });
 })();
+
+// Interactive Two-Pane Split Mega-Menu & Mobile Navigation
+(() => {
+  const isRoot = window.location.pathname === '/' || (window.location.pathname.endsWith('/index.html') && window.location.pathname.split('/').length <= 2);
+  const catalogBase = window.location.pathname.includes('/katalog/') ? './' : (isRoot ? 'katalog/' : '../katalog/');
+
+  function buildMegaMenuHTML() {
+    return `
+      <div class="mega-menu-wrapper" id="nav-catalog-dropdown">
+        <a href="${catalogBase}" class="mega-menu-trigger" id="nav-catalog-trigger" data-cat-link="all" data-sub-link="all">
+          <span class="grid-icon">⊞</span> Каталог товарів <span class="chevron">▾</span>
+        </a>
+        <div class="mega-menu-dropdown">
+          <div class="mega-menu-container">
+            <div class="mega-menu-sidebar">
+              <a href="${catalogBase}" class="mega-sidebar-item" data-cat="all" data-cat-link="all" data-sub-link="all">
+                <span class="item-icon">📋</span> Усі позиції каталогу <span class="arrow">›</span>
+              </a>
+              <div class="mega-sidebar-item is-active" data-cat="fiber" data-cat-link="fiber" data-sub-link="all">
+                <span class="item-icon">🧵</span> Оптоволокно <span class="arrow">›</span>
+              </div>
+              <div class="mega-sidebar-item" data-cat="batteries" data-cat-link="batteries" data-sub-link="all">
+                <span class="item-icon">🔋</span> Акумулятори <span class="arrow">›</span>
+              </div>
+              <div class="mega-sidebar-item" data-cat="metals" data-cat-link="metals" data-sub-link="all">
+                <span class="item-icon">⚙️</span> Промислові метали <span class="arrow">›</span>
+              </div>
+            </div>
+            <div class="mega-menu-content">
+              <div class="mega-content-pane is-active" data-pane="fiber">
+                <div class="mega-content-title">Оптоволокно FiberHome</div>
+                <div class="mega-subgrid">
+                  <a href="${catalogBase}?category=fiber&subcategory=smf" class="mega-subcard" data-cat-link="fiber" data-sub-link="smf">
+                    <div class="mega-subthumb"><img src="${catalogBase}images/products/fiber_g654e_spool_1796223204389.jpg" alt="Одномодове (SMF)" loading="lazy"></div>
+                    <span>Одномодове (SMF)</span>
+                  </a>
+                  <a href="${catalogBase}?category=fiber&subcategory=mmf" class="mega-subcard" data-cat-link="fiber" data-sub-link="mmf">
+                    <div class="mega-subthumb"><img src="${catalogBase}images/products/fiber_om5_spool_1796223204992.jpg" alt="Багатомодове (MMF)" loading="lazy"></div>
+                    <span>Багатомодове (MMF)</span>
+                  </a>
+                  <a href="${catalogBase}?category=fiber&subcategory=multicore" class="mega-subcard" data-cat-link="fiber" data-sub-link="multicore">
+                    <div class="mega-subthumb"><img src="${catalogBase}images/products/fiber_mcf_spool_1796223207205.jpg" alt="Багатожильне (Multi-Core)" loading="lazy"></div>
+                    <span>Багатожильне (Multi-Core)</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="mega-content-pane" data-pane="batteries">
+                <div class="mega-content-title">Акумулятори EVE Energy</div>
+                <div class="mega-subgrid">
+                  <a href="${catalogBase}?category=batteries&subcategory=eve" class="mega-subcard" data-cat-link="batteries" data-sub-link="eve">
+                    <div class="mega-subthumb"><img src="${catalogBase}images/products/battery_eve.png" alt="Акумулятори EVE" loading="lazy"></div>
+                    <span>Акумулятори EVE</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="mega-content-pane" data-pane="metals">
+                <div class="mega-content-title">Промислові метали та сплави</div>
+                <div class="mega-subgrid">
+                  <a href="${catalogBase}?category=metals&subcategory=lead" class="mega-subcard" data-cat-link="metals" data-sub-link="lead">
+                    <div class="mega-subthumb"><img src="${catalogBase}images/products/Gemini_Generated_Image_438ccc1c505c0b66.jpeg" alt="Свинець та сплави" loading="lazy"></div>
+                    <span>Свинець та сплави</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const navs = document.querySelectorAll('nav[aria-label="Навігація"]');
+    navs.forEach(nav => {
+      const links = nav.querySelectorAll('a');
+      links.forEach(link => {
+        if (link.textContent.trim().toLowerCase().includes('каталог')) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = buildMegaMenuHTML();
+          link.replaceWith(wrapper.firstElementChild);
+        }
+      });
+    });
+
+    const headerWrap = document.querySelector('header .header');
+    if (headerWrap && !headerWrap.querySelector('.mobile-burger')) {
+      const burger = document.createElement('button');
+      burger.type = 'button';
+      burger.className = 'mobile-burger';
+      burger.setAttribute('aria-label', 'Відкрити меню');
+      burger.innerHTML = '<span></span><span></span><span></span>';
+      
+      const navEl = headerWrap.querySelector('nav');
+      if (navEl) {
+        headerWrap.insertBefore(burger, navEl);
+        burger.addEventListener('click', () => {
+          navEl.classList.toggle('is-open');
+          burger.classList.toggle('is-active');
+        });
+      }
+    }
+
+    // Sidebar hover pane switching
+    document.addEventListener('mouseover', e => {
+      const item = e.target.closest('.mega-sidebar-item[data-cat]');
+      if (!item) return;
+      const cat = item.getAttribute('data-cat');
+      if (cat === 'all') return;
+
+      const sidebar = item.closest('.mega-menu-sidebar');
+      if (!sidebar) return;
+
+      sidebar.querySelectorAll('.mega-sidebar-item').forEach(el => el.classList.remove('is-active'));
+      item.classList.add('is-active');
+
+      const container = sidebar.closest('.mega-menu-container');
+      if (!container) return;
+
+      container.querySelectorAll('.mega-content-pane').forEach(pane => {
+        pane.classList.toggle('is-active', pane.getAttribute('data-pane') === cat);
+      });
+    });
+
+    // Instant filter switching on /katalog/
+    document.addEventListener('click', e => {
+      const target = e.target.closest('[data-cat-link]');
+      if (!target) return;
+
+      // If clicking main sidebar item that isn't subcategory, also allow navigation or filtering
+      const cat = target.getAttribute('data-cat-link') || 'all';
+      const sub = target.getAttribute('data-sub-link') || 'all';
+
+      const isKatalogPage = window.location.pathname.includes('/katalog');
+      if (isKatalogPage && typeof window.applyCatalogFilter === 'function') {
+        e.preventDefault();
+        window.applyCatalogFilter(cat, sub);
+
+        const dropdown = document.querySelector('#nav-catalog-dropdown');
+        if (dropdown) dropdown.classList.remove('is-open');
+        const navEl = document.querySelector('header nav');
+        if (navEl) {
+          navEl.classList.remove('is-open');
+          const burger = document.querySelector('.mobile-burger');
+          if (burger) burger.classList.remove('is-active');
+        }
+      } else if (!isKatalogPage && target.classList.contains('mega-sidebar-item') && cat !== 'all') {
+        // Navigate to category page
+        window.location.href = `${catalogBase}?category=${cat}`;
+      }
+    });
+
+    // Touch click toggle for dropdown on mobile/tablet
+    document.addEventListener('click', e => {
+      const trigger = e.target.closest('#nav-catalog-trigger');
+      const dropdown = e.target.closest('#nav-catalog-dropdown');
+      if (trigger) {
+        if (window.innerWidth <= 1024) {
+          e.preventDefault();
+          dropdown.classList.toggle('is-open');
+        }
+      } else if (!dropdown) {
+        document.querySelectorAll('.mega-menu-wrapper.is-open').forEach(el => {
+          el.classList.remove('is-open');
+        });
+      }
+    });
+  });
+})();
+
+

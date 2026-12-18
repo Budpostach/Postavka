@@ -39,13 +39,13 @@
 
 <main>
 <section class="subpage-hero"><div class="wrap section">
-<nav class="breadcrumb" aria-label="Шлях до сторінки"><a href="../">Головна</a><span aria-hidden="true">/</span><span aria-current="page">Каталог оптоволокна</span></nav>
-<h1>Каталог оптоволокна з Китаю</h1>
-<p class="intro">Оптичне волокно FiberHome напряму від виробника для телеком-операторів, FTTH-мереж, дата-центрів і виробництва кабелю — постачання котушками авіа- та морськими партіями в Україну.</p>
+<nav class="breadcrumb" aria-label="Шлях до сторінки"><a href="../">Головна</a><span aria-hidden="true">/</span><span id="bc-current" aria-current="page">Каталог продукції</span></nav>
+<h1 id="page-h1">Каталог продукції з Китаю</h1>
+<p class="intro" id="page-intro">Прямі поставки оптичного волокна FiberHome, літій-іонних акумуляторів EVE та промислових металів напряму від виробників в Україну.</p>
 </div></section>
 
 <section class="wrap section" aria-labelledby="catalog-title">
-<h2 id="catalog-title" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Асортимент оптичного волокна</h2>
+<h2 id="catalog-title" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Асортимент товарів</h2>
 
 <div class="catalog-toolbar">
   <div class="catalog-controls-top">
@@ -67,14 +67,14 @@
     </div>
   </div>
 
-  <div class="catalog-filters">
-    <div class="filter-tabs" role="tablist" aria-label="Категорії товарів" id="category-tabs">
+  <div class="catalog-filters-hierarchy">
+    <div class="filter-tabs main-category-tabs" role="tablist" aria-label="Головні категорії товарів" id="category-tabs">
       <button type="button" class="filter-tab is-active" data-category="all">Усі позиції</button>
-      <button type="button" class="filter-tab" data-category="single-mode">Одномодове (SMF)</button>
-      <button type="button" class="filter-tab" data-category="multimode">Багатомодове (MMF)</button>
-      <button type="button" class="filter-tab" data-category="specialty">Багатожильне (Multi-Core)</button>
-      <button type="button" class="filter-tab" data-category="batteries">Акумулятори EVE</button>
+      <button type="button" class="filter-tab" data-category="fiber">Оптоволокно</button>
+      <button type="button" class="filter-tab" data-category="batteries">Акумулятори</button>
       <button type="button" class="filter-tab" data-category="metals">Промислові метали</button>
+    </div>
+    <div class="filter-tabs subcategory-tabs" role="tablist" aria-label="Підкатегорії" id="subcategory-tabs" hidden>
     </div>
   </div>
 </div>
