@@ -793,7 +793,16 @@ function renderProductCardMedia(product) {
               </div>
               <div class="product-card-actions">
                 <button type="button" class="product-btn-info" data-open-product="${escapeHtml(product.id)}">Детальніше</button>
-                <button type="button" class="${addClass}" data-add-cart="${escapeHtml(product.id)}">${addLabel}</button>
+                ${inCartQty > 0 ? `
+                  <div class="card-qty-controls">
+                    <button type="button" class="card-qty-btn" data-card-dec="${escapeHtml(product.id)}" aria-label="Зменшити">−</button>
+                    <span class="card-qty-val">${inCartQty}</span>
+                    <button type="button" class="card-qty-btn" data-card-inc="${escapeHtml(product.id)}" aria-label="Збільшити">+</button>
+                    <button type="button" class="card-remove-btn" data-card-del="${escapeHtml(product.id)}" aria-label="Видалити">&times;</button>
+                  </div>
+                ` : `
+                  <button type="button" class="${addClass}" data-add-cart="${escapeHtml(product.id)}">${addLabel}</button>
+                `}
               </div>
             </div>
           </div>
@@ -1083,6 +1092,43 @@ function renderProductCardMedia(product) {
       const carousel = dot.closest('.card-carousel');
       const idx = parseInt(dot.dataset.index, 10);
       setCarouselIndex(carousel, idx);
+      return;
+    }
+    const cardDec = event.target.closest('[data-card-dec]');
+    if (cardDec) {
+      event.stopPropagation();
+      const productId = cardDec.dataset.cardDec;
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.qty -= 1;
+        if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+        saveCart();
+        updateCartBadge();
+        renderCatalog();
+      }
+      return;
+    }
+    const cardInc = event.target.closest('[data-card-inc]');
+    if (cardInc) {
+      event.stopPropagation();
+      const productId = cardInc.dataset.cardInc;
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.qty += 1;
+        saveCart();
+        updateCartBadge();
+        renderCatalog();
+      }
+      return;
+    }
+    const cardDel = event.target.closest('[data-card-del]');
+    if (cardDel) {
+      event.stopPropagation();
+      const productId = cardDel.dataset.cardDel;
+      cart = cart.filter(i => i.id !== productId);
+      saveCart();
+      updateCartBadge();
+      renderCatalog();
       return;
     }
     const addBtn = event.target.closest('[data-add-cart]');
