@@ -1605,6 +1605,42 @@ td.mono,th.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;w
     opacity:1;
     visibility:visible;
   }
+  .nav-dropdown-wrapper{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+  }
+  .nav-catalog-link{
+    width:100%;
+    justify-content:space-between;
+  }
+  .nav-dropdown-panel{
+    position:static;
+    width:100%;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    padding:0;
+    margin-top:8px;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    display:none;
+  }
+  .nav-dropdown-wrapper.is-open .nav-dropdown-panel{
+    display:block;
+  }
+  .nav-dropdown-inner{
+    gap:6px;
+  }
+  .nav-dropdown-cat-title{
+    color:#fff;
+    padding:8px 10px;
+  }
+  .nav-dropdown-cat-title:hover{
+    background:rgba(255,255,255,.1);
+    color:var(--lime);
+  }
   .nav-dropdown-sublist{
     position:static;
     left:auto;
@@ -1612,12 +1648,22 @@ td.mono,th.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;w
     width:auto;
     box-shadow:none;
     border:0;
-    border-left:2px solid var(--line);
+    border-left:2px solid rgba(255,255,255,.2);
     padding-left:14px;
     margin-left:10px;
     margin-top:2px;
+    display:none;
   }
-
+  .nav-dropdown-group.is-open .nav-dropdown-sublist{
+    display:flex;
+  }
+  .nav-dropdown-sub-item{
+    color:#cbd5d8;
+  }
+  .nav-dropdown-sub-item:hover{
+    color:#fff;
+    background:rgba(255,255,255,.1);
+  }
 }
 
 .card-qty-controls{
